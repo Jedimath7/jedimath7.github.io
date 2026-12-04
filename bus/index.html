@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6ef">
+  <meta name="description" content="Ближайшие автобусы 1434 и 1981 с Ландышевой улицы до метро Планерная.">
+  <meta name="apple-mobile-web-app-title" content="До Планерной">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <title>До Планерной — автобусное табло</title>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="journey">
+      <div class="journey-line" aria-hidden="true"><i></i><i></i></div>
+      <div>
+        <p class="origin">Ландышевая улица <span>· Куркино</span></p>
+        <h1>До Планерной</h1>
+      </div>
+    </header>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-header">
+        <h2 id="board-title">Ближайший автобус</h2>
+        <button id="refresh" class="refresh" type="button" aria-label="Обновить табло" title="Обновить табло">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5m5 0a8 8 0 1 0-.7 6"/></svg>
+        </button>
+      </div>
+      <div id="next">
+        <p class="board-message">Загружаем табло…</p>
+      </div>
+    </section>
+
+    <section class="later" aria-labelledby="later-title">
+      <div class="section-header">
+        <h2 id="later-title">Следующие рейсы</h2>
+        <span>Время Москвы</span>
+      </div>
+      <ol id="departures" class="departures"></ol>
+      <p class="list-message" id="list-message">Загружаем…</p>
+    </section>
+
+    <div class="utilities">
+      <p class="status" id="status" role="status"></p>
+      <a id="at-stop" href="https://yandex.ru/maps/?pt=37.3935878%2C55.8855836&amp;z=18&amp;l=map">Остановка на карте</a>
+      <details id="install" class="install">
+        <summary>Установить на телефон</summary>
+        <div class="install-help">
+          <button type="button" id="install-app" hidden>Установить приложение</button>
+          <p><strong>Android.</strong> Откройте в Chrome. В меню ⋮ выберите «Установить приложение» или «Добавить на главный экран».</p>
+          <p><strong>iPhone.</strong> Откройте в Safari. Нажмите «Поделиться» и выберите «На экран “Домой”».</p>
+        </div>
+      </details>
+    </div>
+
+    <noscript>Для расчёта времени ожидания включите JavaScript в браузере.</noscript>
+  </main>
+  <template id="departure-template">
+    <li class="departure">
+      <span class="route"></span>
+      <time class="departure-detail"></time>
+      <span class="departure-wait"></span>
+    </li>
+  </template>
+</body>
+</html>
