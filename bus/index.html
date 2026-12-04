@@ -9,9 +9,9 @@
   <link rel="icon" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <title>До Планерной — автобусное табло</title>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=2"></script>
 </head>
 <body>
   <main>
@@ -38,11 +38,16 @@
     <section class="later" aria-labelledby="later-title">
       <div class="section-header">
         <h2 id="later-title">Следующие рейсы</h2>
-        <span>Время Москвы</span>
       </div>
       <ol id="departures" class="departures"></ol>
       <p class="list-message" id="list-message">Загружаем…</p>
     </section>
+
+    <details class="today" id="today">
+      <summary>Все автобусы на сегодня</summary>
+      <ol id="today-departures" class="departures"></ol>
+      <p class="list-message" id="today-message" role="status">Загружаем…</p>
+    </details>
 
     <div class="utilities">
       <p class="status" id="status" role="status"></p>

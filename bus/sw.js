@@ -1,9 +1,9 @@
 "use strict";
 
-const CACHE = "landyshevaya-pwa-v1";
+const CACHE = "landyshevaya-pwa-v2";
 const ROOT = new URL("./", self.location.href);
 const INDEX = new URL("index.html", ROOT).href;
-const ASSETS = ["index.html", "style.css", "app.js", "schedule.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const ASSETS = ["index.html", "style.css?v=2", "app.js?v=2", "schedule.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const CACHED_URLS = new Set(ASSETS.map(path => new URL(path, ROOT).href));
 
 self.addEventListener("install", event => {
@@ -28,7 +28,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(event.request);
+      const response = await fetch(event.request, appNavigation ? { cache: "no-cache" } : undefined);
       if (response.ok) {
         try { await cache.put(key, response.clone()); } catch { /* The response is still usable online. */ }
         return response;

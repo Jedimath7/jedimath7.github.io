@@ -12,6 +12,9 @@ const clock = new Intl.DateTimeFormat("ru-RU", {
 const next = document.querySelector("#next");
 const departures = document.querySelector("#departures");
 const listMessage = document.querySelector("#list-message");
+const today = document.querySelector("#today");
+const todayDepartures = document.querySelector("#today-departures");
+const todayMessage = document.querySelector("#today-message");
 const status = document.querySelector("#status");
 const refreshButton = document.querySelector("#refresh");
 const template = document.querySelector("#departure-template");
@@ -20,6 +23,7 @@ let timetable = null;
 let loading = false;
 let installPrompt = null;
 let rendered = "";
+let renderedToday = "";
 
 function validTimetable(data) {
   return typeof data?.checked === "string" && ROUTES.every(route =>
@@ -46,7 +50,7 @@ function scheduledTrips(now) {
       }
     }
   }
-  return trips.sort((a, b) => a.at - b.at || a.route.localeCompare(b.route)).slice(0, 5);
+  return trips.sort((a, b) => a.at - b.at || a.route.localeCompare(b.route));
 }
 
 function element(tag, className, value) {
@@ -68,9 +72,38 @@ function fillTime(node, trip, now) {
   node.dateTime = new Date(trip.at).toISOString();
 }
 
+function departureRow(trip, now, showWait) {
+  const row = template.content.cloneNode(true);
+  const route = row.querySelector(".route");
+  route.textContent = trip.route;
+  route.setAttribute("aria-label", "Автобус " + trip.route);
+  fillTime(row.querySelector("time"), trip, now);
+  const wait = row.querySelector(".departure-wait");
+  if (showWait) wait.textContent = waitLabel(trip, now);
+  else wait.remove();
+  return row;
+}
+
+function renderToday(trips, now) {
+  if (!today.open) return;
+  const midnight = (Math.floor((now + MOSCOW_OFFSET) / DAY) + 1) * DAY - MOSCOW_OFFSET;
+  const remaining = trips.filter(trip => trip.at < midnight);
+  const state = JSON.stringify([remaining, Boolean(timetable), loading]);
+  if (renderedToday === state) return;
+  renderedToday = state;
+  todayDepartures.replaceChildren(...remaining.map(trip => departureRow(trip, now, false)));
+  todayMessage.hidden = remaining.length > 0;
+  if (!todayMessage.hidden) {
+    todayMessage.textContent = timetable ? "На сегодня рейсов больше нет." :
+      loading ? "Загружаем…" : "Расписание не загрузилось.";
+  }
+}
+
 function render() {
   const now = Date.now();
-  const trips = scheduledTrips(now);
+  const allTrips = scheduledTrips(now);
+  renderToday(allTrips, now);
+  const trips = allTrips.slice(0, 5);
   const state = JSON.stringify([trips, trips.map(trip => waitLabel(trip, now)), loading]);
   if (rendered === state) return;
   rendered = state;
@@ -105,14 +138,7 @@ function render() {
   detail.append(time, element("span", "source", "По расписанию"));
   next.replaceChildren(heading, detail);
 
-  for (const trip of later) {
-    const row = template.content.cloneNode(true);
-    row.querySelector(".route").textContent = trip.route;
-    row.querySelector(".route").setAttribute("aria-label", "Автобус " + trip.route);
-    row.querySelector(".departure-wait").textContent = waitLabel(trip, now);
-    fillTime(row.querySelector("time"), trip, now);
-    departures.append(row);
-  }
+  departures.append(...later.map(trip => departureRow(trip, now, true)));
 
   listMessage.textContent = "Пока нет данных о следующих рейсах.";
 }
@@ -184,6 +210,7 @@ installButton.addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => { install.hidden = true; });
 
 refreshButton.addEventListener("click", refresh);
+today.addEventListener("toggle", render);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) render();
 });
