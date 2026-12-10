@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Первый урок о логарифмах. Определение, свойства, графики и простые уравнения с интерактивной самопроверкой.">
+  <meta name="theme-color" content="#131a1f">
+  <title>Логарифмы с нуля — Математическая лаборатория</title>
+  <link rel="canonical" href="https://bakhadov.ru/lab/logarithms/">
+  <link rel="stylesheet" href="../lab.css">
+  <style>
+    .lesson { max-width: 1030px; }
+    .lesson-hero { padding: clamp(40px, 8vw, 94px) 0 32px; }
+    .lesson-hero h1 { font-size: clamp(36px, 6.5vw, 76px); }
+    .lesson-hero > p { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); margin-top: 16px; }
+    .hero-pair { display: flex; flex-wrap: wrap; align-items: center; gap: .25em .65em; color: var(--gold-light); font-size: clamp(25px, 5vw, 43px); margin-top: 25px; }
+    .lesson-layout { display: grid; grid-template-columns: minmax(155px, 195px) minmax(0, 1fr); gap: clamp(24px, 6vw, 80px); border-top: 1px solid var(--line); padding-bottom: 48px; }
+    .contents { align-self: start; position: sticky; top: 24px; padding-top: 28px; font-size: .88rem; }
+    .contents ul { list-style: none; padding: 0; margin: 10px 0; }
+    .contents a { display: inline-block; padding: 6px 0; color: var(--muted); }
+    .contents a:hover, .lesson footer a, .lesson-text a { color: var(--gold-light); }
+    .lesson-text { min-width: 0; font-size: clamp(1rem, 1.8vw, 1.09rem); line-height: 1.75; }
+    .lesson-text > section { margin-top: 42px; scroll-margin-top: 20px; }
+    .lesson-text h2 { font-size: clamp(25px, 4vw, 37px); margin-bottom: 16px; }
+    .lesson-text h3 { font-size: clamp(20px, 3vw, 27px); margin-bottom: 10px; }
+    .lesson-text p + p { margin-top: 12px; }
+    .lesson-text ul { padding-inline-start: 1.4em; }
+    .lesson-text li + li { margin-top: .35em; }
+    .source { color: var(--muted); font-size: .85em; }
+    .formula { background: var(--surface); padding: 10px clamp(10px, 3vw, 22px); margin: 12px 0; color: var(--gold-light); font-size: clamp(18px, 3.4vw, 25px); }
+    .math { font-family: Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+    .math sub, .math sup { font-size: .73em; line-height: 0; }
+    .property { border-top: 1px solid var(--line); padding-top: 26px; margin-top: 28px; }
+    .powers { border-collapse: collapse; width: 100%; margin: 18px 0; text-align: center; table-layout: fixed; font-size: clamp(.85rem, 2.8vw, 1.03rem); }
+    .powers td, .powers th { border-bottom: 1px solid var(--line); padding: 8px 2px; }
+    .powers th[scope="row"] { width: 27%; text-align: left; }
+    .quiz { margin: 21px 0 0; padding: 0; border: 0; min-inline-size: 0; }
+    .quiz legend { font-weight: 600; padding: 0; margin-bottom: 8px; max-width: 100%; }
+    .answers { display: flex; flex-wrap: wrap; gap: 8px; }
+    .answer, .graph-control { border: 1px solid var(--sage); border-radius: 6px; background: transparent; color: var(--ink); min-width: 65px; min-height: 44px; padding: 6px 13px; cursor: pointer; }
+    .answer .math { font-size: 1.08em; }
+    .answer:hover, .graph-control:hover { background: var(--surface); border-color: var(--gold-light); }
+    .answer[data-state="correct"], .graph-control[aria-pressed="true"] { background: var(--gold-light); border-color: var(--gold-light); color: var(--bg); }
+    .answer[data-state="incorrect"] { background: #482e29; border-color: #efb09d; }
+    .feedback { margin-top: 8px; font-size: .93em; color: var(--ink); }
+    .feedback:empty { margin: 0; }
+    .feedback strong { color: var(--gold-light); }
+    .no-js .answers, .no-js .graph-controls, .no-js canvas { display: none; }
+    .lesson-text details { margin-top: 12px; padding: 8px 0; }
+    .lesson-text summary { cursor: pointer; color: var(--gold-light); }
+    .lesson-text details p { padding: 8px 0 0; }
+    .graph { margin: 18px 0 0; }
+    .graph-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    canvas { display: block; width: 100%; height: clamp(230px, 48vw, 330px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .graph figcaption { color: var(--muted); font-size: .88em; margin-top: 8px; }
+    .lesson-end { margin-top: 36px; }
+    @media (max-width: 760px) {
+      .lesson-layout { display: block; }
+      .contents { position: static; padding-top: 16px; }
+      .contents ul { display: flex; flex-wrap: wrap; gap: 0 15px; margin-bottom: 0; }
+      .lesson-text > section { margin-top: 34px; }
+    }
+    @media print {
+      .lesson { width: 100%; color: #141414; }
+      body, .formula { background: #fff; }
+      .formula, .lesson-text a, .source, .hero-pair, .lesson-hero > p { color: #141414; }
+      .lesson-layout { display: block; }
+      .contents, .graph-controls, .feedback, .footer { display: none; }
+      .property, .quiz { break-inside: avoid; }
+      .answer { color: #141414; border-color: #555; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к уроку</a>
+  <div class="wrap lesson">
+    <header class="header">
+      <a class="brand" href="/">Михаил Бахадов</a>
+      <nav aria-label="Основная навигация"><a href="../">Лаборатория</a></nav>
+    </header>
+    <main id="main">
+      <header class="lesson-hero">
+        <h1>Логарифмы с нуля</h1>
+        <p>В какую степень нужно возвести 2, чтобы получить 8?</p>
+        <div class="hero-pair math"><span>2<sup>3</sup> = 8</span><span>⇔</span><span>log<sub>2</sub> 8 = 3</span></div>
+      </header>
+      <div class="lesson-layout">
+        <nav class="contents" aria-label="Оглавление">
+          <strong>В этом уроке</strong>
+          <ul>
+            <li><a href="#history">Короткая история</a></li>
+            <li><a href="#definition">Определение</a></li>
+            <li><a href="#properties">Свойства</a></li>
+            <li><a href="#graph">График</a></li>
+            <li><a href="#practice">Уравнения и практика</a></li>
+          </ul>
+        </nav>
+        <div class="lesson-text">
+          <section id="history">
+            <h2>Зачем придумали логарифмы</h2>
+            <p>В 1614 году шотландский математик Джон Непер опубликовал таблицы логарифмов. Он образовал название от греческих слов <i>logos</i> (в данном случае «отношение») и <i>arithmos</i> («число»).</p>
+            <p>До появления калькуляторов астрономам приходилось вручную выполнять длинные вычисления. Таблицы Непера помогали упростить эти расчёты. В более поздних таблицах можно было найти логарифмы двух чисел, сложить их, а затем по полученной сумме найти их произведение в той же таблице. Деление похожим способом сводилось к вычитанию.</p>
+            <p class="source"><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Napier/">О работе Непера</a> и <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/l/">происхождении слова</a> в архиве MacTutor.</p>
+          </section>
+          <section id="definition">
+            <h2>Логарифм — это показатель степени</h2>
+            <p>В записи <span class="math">2<sup>3</sup> = 8</span> число 2 — основание, 3 — показатель степени, а 8 — результат. Если нам даны 2 и 8 и мы ищем показатель, этот вопрос удобно записать как <span class="math">log<sub>2</sub> 8</span>. Читаем «логарифм восьми по основанию два».</p>
+            <p class="formula math">log<sub>a</sub> b = c ⇔ a<sup>c</sup> = b</p>
+            <p>Знак ⇔ читается «тогда и только тогда». Если известна запись слева, можно перейти к записи справа, и наоборот. Число <i>a</i> пишут внизу, это <strong>основание</strong> логарифма. Число <i>b</i> — <strong>аргумент</strong>. Число <i>c</i> — значение логарифма, тот самый показатель, который мы ищем.</p>
+            <table class="powers">
+              <tbody>
+                <tr><th scope="row">Показатель</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+                <tr><th scope="row">Степень числа 2</th><td>1/4</td><td>1/2</td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+              </tbody>
+            </table>
+            <p>У отрицательного показателя простой смысл. <span class="math">2<sup>−2</sup> = 1/2<sup>2</sup> = 1/4</span>, поэтому <span class="math">log<sub>2</sub>(1/4) = −2</span>. Встречаются и дробные ответы. Так как <span class="math">9<sup>1/2</sup> = √9 = 3</span>, то <span class="math">log<sub>9</sub> 3 = 1/2</span>.</p>
+            <h3 class="property">Когда логарифм существует</h3>
+            <ul>
+              <li><strong class="math">a &gt; 0</strong>. Положительное основание можно возводить в любую действительную степень. Например, у записи <span class="math">(−2)<sup>1/2</sup></span> нет действительного значения.</li>
+              <li><strong class="math">a ≠ 1</strong>. Любая степень единицы равна 1, поэтому показатель по результату однозначно определить нельзя.</li>
+              <li><strong class="math">b &gt; 0</strong>. Степень положительного числа всегда положительна, поэтому в действительных числах <span class="math">log<sub>2</sub> 0</span> и <span class="math">log<sub>2</sub>(−8)</span> не существуют.</li>
+            </ul>
+            <p>Если все три условия выполнены, есть ровно один действительный показатель <i>c</i>, при котором <span class="math">a<sup>c</sup> = b</span>.</p>
+            <p><span class="math">lg b</span> означает <span class="math">log<sub>10</sub> b</span>, а <span class="math">ln b</span> означает <span class="math">log<sub>e</sub> b</span>, где <span class="math">e ≈ 2,718</span>.</p>
+
+
+    <fieldset class="quiz">
+      <legend>Чему равен <span class="math">log<sub>2</sub>(1/8)</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">−3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">1/3</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">2<sup>−3</sup> = 1/8</span>, значит <span class="math">log<sub>2</sub>(1/8) = −3</span>.</template>
+      <template class="hint">Вспомните, что <span class="math">2<sup>3</sup> = 8</span> и что отрицательный показатель даёт обратное число.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">2<sup>−3</sup> = 1/8</span>, значит <span class="math">log<sub>2</sub>(1/8) = −3</span>.</p></details></noscript>
+    </fieldset>
+
+    <fieldset class="quiz">
+      <legend>Какой логарифм существует?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">log<sub>2</sub> 0</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">log<sub>1</sub> 7</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">log<sub>0,5</sub> 2</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason">Основание 0,5 положительно и отлично от 1. Аргумент 2 положителен. Здесь <span class="math">0,5<sup>−1</sup> = 2</span>.</template>
+      <template class="hint">Проверьте отдельно основание и аргумент.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Основание 0,5 положительно и отлично от 1. Аргумент 2 положителен. Здесь <span class="math">0,5<sup>−1</sup> = 2</span>.</p></details></noscript>
+    </fieldset>
+          </section>
+          <section id="properties">
+            <h2>Свойства логарифмов</h2>
+            <p>Во всех формулах основание положительно и отлично от 1, а буквы <i>x</i> и <i>y</i> обозначают положительные числа.</p>
+
+<div class="property" id="one"><h3>Логарифм единицы</h3><p class="formula math">log<sub>a</sub> 1 = 0</p><p>При любом допустимом основании <span class="math">a<sup>0</sup> = 1</span>. Например, <span class="math">log<sub>7</sub> 1 = 0</span>.</p>
+
+    <fieldset class="quiz">
+      <legend>Чему равен <span class="math">log<sub>4</sub> 1</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">0</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">1</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">4</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">4<sup>0</sup> = 1</span>.</template>
+      <template class="hint">Подберите показатель, при котором степень числа 4 равна единице.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">4<sup>0</sup> = 1</span>.</p></details></noscript>
+    </fieldset>
+</div>
+<div class="property" id="base"><h3>Логарифм основания</h3><p class="formula math">log<sub>a</sub> a = 1</p><p>Степень с показателем 1 равна самому основанию. Например, <span class="math">log<sub>6</sub> 6 = 1</span>.</p>
+
+    <fieldset class="quiz">
+      <legend>Чему равен <span class="math">log<sub>9</sub> 9</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">9</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">0</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">1</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">9<sup>1</sup> = 9</span>.</template>
+      <template class="hint">Основание и аргумент совпадают. Какой показатель оставляет число без изменений?</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">9<sup>1</sup> = 9</span>.</p></details></noscript>
+    </fieldset>
+</div>
+<div class="property" id="product"><h3>Логарифм произведения</h3><p class="formula math">log<sub>a</sub>(xy) = log<sub>a</sub> x + log<sub>a</sub> y</p><p>При умножении степеней одного основания их показатели складываются. Например, <span class="math">8 · 4 = 2<sup>3</sup> · 2<sup>2</sup> = 2<sup>5</sup></span>. Значит, <span class="math">log<sub>2</sub>(8 · 4) = 3 + 2 = 5</span>.</p>
+
+    <fieldset class="quiz">
+      <legend>Чему равен <span class="math">log<sub>2</sub>(2 · 16)</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">6</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">5</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">log<sub>2</sub> 2 + log<sub>2</sub> 16 = 1 + 4 = 5</span>.</template>
+      <template class="hint">Сначала найдите показатели для 2 и 16. Что происходит с ними при умножении степеней?</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>2</sub> 2 + log<sub>2</sub> 16 = 1 + 4 = 5</span>.</p></details></noscript>
+    </fieldset>
+<details><summary>А если под логарифмом сумма?</summary><p>Возьмём 2 и 4. <span class="math">log<sub>2</sub>(2 + 4) = log<sub>2</sub> 6</span>, тогда как <span class="math">log<sub>2</sub> 2 + log<sub>2</sub> 4 = 3</span>. Но <span class="math">2<sup>3</sup> = 8</span>. Правило сложения логарифмов работает для произведения.</p></details>
+</div>
+<div class="property" id="quotient"><h3>Логарифм частного</h3><p class="formula math">log<sub>a</sub>(x/y) = log<sub>a</sub> x − log<sub>a</sub> y</p><p>При делении степеней одного основания показатели вычитаются. Например, <span class="math">log<sub>3</sub>(81/3) = 4 − 1 = 3</span>, потому что <span class="math">81 = 3<sup>4</sup></span> и <span class="math">3 = 3<sup>1</sup></span>.</p>
+
+    <fieldset class="quiz">
+      <legend>Чему равен <span class="math">log<sub>2</sub>(32/8)</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">2</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">−2</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">8</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">log<sub>2</sub> 32 − log<sub>2</sub> 8 = 5 − 3 = 2</span>.</template>
+      <template class="hint">Из логарифма числителя вычтите логарифм знаменателя.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>2</sub> 32 − log<sub>2</sub> 8 = 5 − 3 = 2</span>.</p></details></noscript>
+    </fieldset>
+</div>
+<div class="property" id="power"><h3>Логарифм степени</h3><p class="formula math">log<sub>a</sub>(x<sup>r</sup>) = r · log<sub>a</sub> x</p><p>При возведении степени в степень показатели перемножаются. Например, <span class="math">log<sub>2</sub>(8<sup>2</sup>) = 2 · log<sub>2</sub> 8 = 2 · 3 = 6</span>. Здесь <i>r</i> может быть любым действительным числом, в том числе отрицательным или дробным.</p>
+
+    <fieldset class="quiz">
+      <legend>Чему равен <span class="math">log<sub>3</sub>(9<sup>3</sup>)</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">5</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">8</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">6</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">3 · log<sub>3</sub> 9 = 3 · 2 = 6</span>.</template>
+      <template class="hint">Вынесите показатель 3 перед логарифмом и найдите логарифм девяти.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">3 · log<sub>3</sub> 9 = 3 · 2 = 6</span>.</p></details></noscript>
+    </fieldset>
+</div>
+<div class="property" id="identity"><h3>Основное логарифмическое тождество</h3><p class="formula math">a<sup>logₐ x</sup> = x</p><p>Логарифм даёт показатель, а возведение в степень с тем же основанием возвращает аргумент. Например, <span class="math">2<sup>log₂ 7</sup> = 7</span>, даже если мы не вычислили <span class="math">log<sub>2</sub> 7</span>.</p>
+
+    <fieldset class="quiz">
+      <legend>Чему равен <span class="math">3<sup>log₃ 11</sup></span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">11</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">33</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">log<sub>3</sub> 11</span> — именно тот показатель, который превращает 3 в 11.</template>
+      <template class="hint">Прочитайте показатель как вопрос о степени числа 3.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>3</sub> 11</span> — именно тот показатель, который превращает 3 в 11.</p></details></noscript>
+    </fieldset>
+</div>
+<div class="property" id="change"><h3>Переход к другому основанию</h3><p class="formula math">log<sub>a</sub> x = log<sub>c</sub> x / log<sub>c</sub> a</p><p>Здесь <span class="math">c &gt; 0</span> и <span class="math">c ≠ 1</span>. Пусть <span class="math">t = log<sub>a</sub> x</span>. Тогда <span class="math">a<sup>t</sup> = x</span>. Возьмём логарифм по основанию <i>c</i> обеих частей и применим свойство степени. Получим <span class="math">t · log<sub>c</sub> a = log<sub>c</sub> x</span>. Остаётся разделить на <span class="math">log<sub>c</sub> a</span>, который отличен от нуля.</p>
+
+    <fieldset class="quiz">
+      <legend>Найдите <span class="math">log<sub>4</sub> 8</span>, перейдя к основанию 2.</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">2/3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">3/2</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">log<sub>2</sub> 8 = 3</span>, а <span class="math">log<sub>2</sub> 4 = 2</span>. Делим 3 на 2.</template>
+      <template class="hint">Найдите оба логарифма по основанию 2. Сохраните порядок деления.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>2</sub> 8 = 3</span>, а <span class="math">log<sub>2</sub> 4 = 2</span>. Делим 3 на 2.</p></details></noscript>
+    </fieldset>
+<details><summary>Как посчитать на калькуляторе?</summary><p>Если есть только кнопка десятичного логарифма, введите <span class="math">lg 8 / lg 4</span>. Если есть кнопка натурального логарифма, можно ввести <span class="math">ln 8 / ln 4</span>. В обоих случаях получится 1,5.</p></details>
+</div>
+          </section>
+          <section id="graph">
+            <h2>Как выглядит график</h2>
+            <p>На графике <span class="math">y = log<sub>a</sub> x</span> по горизонтали откладываем аргумент <i>x</i>, по вертикали — показатель степени <i>y</i>. При любом допустимом основании график проходит через точку <span class="math">(1; 0)</span>. Точка <span class="math">(a; 1)</span> лежит на графике, потому что <span class="math">log<sub>a</sub> a = 1</span>.</p>
+            <ul>
+              <li>При <span class="math">a &gt; 1</span> логарифм возрастает. Большему аргументу соответствует больший логарифм.</li>
+              <li>При <span class="math">0 &lt; a &lt; 1</span> логарифм убывает. Большему аргументу соответствует меньший логарифм.</li>
+            </ul>
+            <figure class="graph">
+              <div class="graph-controls" role="group" aria-label="Основание логарифма">
+                <button type="button" class="graph-control" data-base="2" aria-pressed="true">Основание 2</button>
+                <button type="button" class="graph-control" data-base="0.5" aria-pressed="false">Основание 1/2</button>
+              </div>
+              <canvas aria-hidden="true"></canvas>
+              <figcaption aria-live="polite">При основании 2 график возрастает и проходит через точки (1; 0), (2; 1), (4; 2).</figcaption>
+            </figure>
+
+
+    <fieldset class="quiz">
+      <legend>Какой логарифм больше, <span class="math">log<sub>1/2</sub> 2</span> или <span class="math">log<sub>1/2</sub> 4</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">log<sub>1/2</sub> 2</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">log<sub>1/2</sub> 4</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">Они равны</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason">При основании 1/2 функция убывает. Можно проверить по степеням. Получаются <span class="math">−1</span> и <span class="math">−2</span>.</template>
+      <template class="hint">Основание меньше единицы. В какую сторону идёт график слева направо?</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>При основании 1/2 функция убывает. Можно проверить по степеням. Получаются <span class="math">−1</span> и <span class="math">−2</span>.</p></details></noscript>
+    </fieldset>
+          </section>
+          <section id="practice">
+            <h2>Первые уравнения</h2>
+            <p>Решим <span class="math">log<sub>2</sub>(x − 1) = 3</span>. Сначала найдём область допустимых значений (ОДЗ). Под логарифмом должно быть положительное число, поэтому <span class="math">x − 1 &gt; 0</span>, то есть <span class="math">x &gt; 1</span>.</p>
+            <p class="formula math">x − 1 = 2<sup>3</sup> = 8, откуда x = 9.</p>
+            <p>Число 9 подходит по ОДЗ. Проверка подстановкой даёт <span class="math">log<sub>2</sub> 8 = 3</span>.</p>
+
+
+    <fieldset class="quiz">
+      <legend>Решите <span class="math">log<sub>3</sub>(x + 2) = 2</span>.</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">x = 5</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">x = 7</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">x = 11</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason"><span class="math">x + 2 = 3<sup>2</sup> = 9</span>, значит <span class="math">x = 7</span>. Аргумент 9 положителен.</template>
+      <template class="hint">Перепишите уравнение в виде степени. Основание 3, показатель 2.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">x + 2 = 3<sup>2</sup> = 9</span>, значит <span class="math">x = 7</span>. Аргумент 9 положителен.</p></details></noscript>
+    </fieldset>
+
+    <fieldset class="quiz">
+      <legend>Решите <span class="math">log<sub>2</sub> x + log<sub>2</sub>(x − 2) = 3</span>.</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">x = −2</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">x = −2 или x = 4</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">x = 4</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason">ОДЗ <span class="math">x &gt; 2</span>. После объединения логарифмов получаем <span class="math">x(x − 2) = 8</span>, то есть <span class="math">(x − 4)(x + 2) = 0</span>. Подходит только <span class="math">x = 4</span>.</template>
+      <template class="hint">Оба аргумента должны быть положительными. Затем объедините логарифмы и проверьте каждый корень по ОДЗ.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>ОДЗ <span class="math">x &gt; 2</span>. После объединения логарифмов получаем <span class="math">x(x − 2) = 8</span>, то есть <span class="math">(x − 4)(x + 2) = 0</span>. Подходит только <span class="math">x = 4</span>.</p></details></noscript>
+    </fieldset>
+            <details class="lesson-end">
+              <summary>Задача со звёздочкой</summary>
+              <p>Бактерии в воображаемом опыте удваивают свою численность каждый час. Через сколько часов их станет в 16 раз больше? А если модель <span class="math">2<sup>t</sup></span> применима и к дробному времени, как записать время пятикратного роста?</p>
+              <details><summary>Ответ</summary><p>Через 4 часа, потому что <span class="math">2<sup>4</sup> = 16</span>. Для пятикратного роста <span class="math">2<sup>t</sup> = 5</span>, значит <span class="math">t = log<sub>2</sub> 5</span> часа. Это между двумя и тремя часами, так как <span class="math">4 &lt; 5 &lt; 8</span>.</p></details>
+            </details>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer"><a href="../">Вернуться в лабораторию</a></footer>
+  </div>
+  <script>
+    document.documentElement.classList.remove('no-js');
+
+    for (const quiz of document.querySelectorAll('.quiz')) {
+      const feedback = quiz.querySelector('.feedback');
+      const buttons = quiz.querySelectorAll('.answer');
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          for (const other of buttons) {
+            delete other.dataset.state;
+            other.setAttribute('aria-pressed', String(other === button));
+          }
+          const correct = button.dataset.correct === 'true';
+          button.dataset.state = correct ? 'correct' : 'incorrect';
+          const label = document.createElement('strong');
+          label.textContent = correct ? 'Верно. ' : 'Попробуйте ещё. ';
+          const explanation = quiz.querySelector(correct ? '.reason' : '.hint');
+          feedback.replaceChildren(label, explanation.content.cloneNode(true));
+        });
+      }
+    }
+
+    const canvas = document.querySelector('.graph canvas');
+    const context = canvas.getContext('2d');
+    const graphButtons = [...document.querySelectorAll('.graph-control')];
+    const caption = document.querySelector('.graph figcaption');
+    let base = 2;
+
+    function drawGraph() {
+      if (!context) return;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const left = 31, right = width - 18, top = 14, bottom = height - 23;
+      const x = value => left + value / 5 * (right - left);
+      const y = value => top + (3 - value) / 6 * (bottom - top);
+      const colors = getComputedStyle(canvas);
+      const ink = colors.getPropertyValue('--muted').trim();
+      const grid = colors.getPropertyValue('--line').trim();
+      const gold = colors.getPropertyValue('--gold-light').trim();
+
+      context.font = '12px system-ui, sans-serif';
+      function line(x1, y1, x2, y2, color) {
+        context.strokeStyle = color;
+        context.beginPath();
+        context.moveTo(x1, y1);
+        context.lineTo(x2, y2);
+        context.stroke();
+      }
+
+      context.fillStyle = ink;
+      for (let number = -3; number <= 3; number++) {
+        line(left, y(number), right, y(number), grid);
+        context.fillText(String(number).replace('-', '−'), 8, y(number) + 4);
+      }
+      for (let number = 1; number <= 5; number++) {
+        line(x(number), top, x(number), bottom, grid);
+        context.fillText(number, x(number) - 3, y(0) + 16);
+      }
+      line(left, y(0), right, y(0), ink);
+      line(left, top, left, bottom, ink);
+      context.fillText('x', right + 5, y(0) + 4);
+      context.fillText('y', left + 6, top + 8);
+
+      context.save();
+      context.beginPath();
+      context.rect(left, top, right - left, bottom - top);
+      context.clip();
+      context.beginPath();
+      context.strokeStyle = gold;
+      context.lineWidth = 2.5;
+      for (let pixel = 1; pixel <= right - left; pixel++) {
+        const value = pixel * 5 / (right - left);
+        const point = [left + pixel, y(Math.log(value) / Math.log(base))];
+        if (pixel === 1) context.moveTo(...point);
+        else context.lineTo(...point);
+      }
+      context.stroke();
+      context.fillStyle = gold;
+      for (const value of base === 2 ? [1, 2, 4] : [0.5, 1, 2]) {
+        context.beginPath();
+        context.arc(x(value), y(Math.log(value) / Math.log(base)), 4, 0, 2 * Math.PI);
+        context.fill();
+      }
+      context.restore();
+    }
+
+    if (context) {
+      for (const button of graphButtons) {
+        button.addEventListener('click', () => {
+          base = Number(button.dataset.base);
+          for (const other of graphButtons) other.setAttribute('aria-pressed', String(other === button));
+          caption.textContent = base === 2
+            ? 'При основании 2 график возрастает и проходит через точки (1; 0), (2; 1), (4; 2).'
+            : 'При основании 1/2 график убывает и проходит через точки (0,5; 1), (1; 0), (2; −1).';
+          drawGraph();
+        });
+      }
+      drawGraph();
+      if ('ResizeObserver' in window) new ResizeObserver(drawGraph).observe(canvas);
+      else window.addEventListener('resize', drawGraph);
+    } else {
+      document.querySelector('.graph-controls').hidden = true;
+      canvas.hidden = true;
+    }
+  </script>
+</body>
+</html>
