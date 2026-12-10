@@ -81,7 +81,7 @@
     <main id="main">
       <header class="lesson-hero">
         <h1>Логарифмы с нуля</h1>
-        <p>В какую степень нужно возвести 2, чтобы получить 8?</p>
+        <p>Как сложение помогает умножать и зачем искать показатель степени?</p>
         <div class="hero-pair math"><span>2<sup>3</sup> = 8</span><span>⇔</span><span>log<sub>2</sub> 8 = 3</span></div>
       </header>
       <div class="lesson-layout">
@@ -98,32 +98,29 @@
         <div class="lesson-text">
           <section id="history">
             <h2>Зачем придумали логарифмы</h2>
-            <p>В 1614 году шотландский математик Джон Непер опубликовал таблицы логарифмов. Он образовал название от греческих слов <i>logos</i> (в данном случае «отношение») и <i>arithmos</i> («число»).</p>
-            <p>До появления калькуляторов астрономам приходилось вручную выполнять длинные вычисления. Таблицы Непера помогали упростить эти расчёты. В более поздних таблицах можно было найти логарифмы двух чисел, сложить их, а затем по полученной сумме найти их произведение в той же таблице. Деление похожим способом сводилось к вычитанию.</p>
+            <p>В 1614 году шотландский математик Джон Непер напечатал таблицы, которые помогали астрономам быстрее считать. Название «логарифм» он составил из греческих слов <i>logos</i> («отношение») и <i>arithmos</i> («число»). В более поздних таблицах можно было сложить логарифмы двух чисел и по сумме найти их произведение.</p>
+            <p>Попробуем на маленьких числах. Чтобы из единицы получить 16, нужно четыре удвоения. Умножить на 32 — ещё пять удвоений. Всего девять. В таблице ищем девятую степень двойки и получаем 512. Так <span class="math">16 · 32</span> свелось к <span class="math">4 + 5</span> и поиску числа в таблице.</p>
+            <table class="powers" aria-label="Три степени двойки">
+              <tbody>
+                <tr><th scope="row">Показатель</th><td>4</td><td>5</td><td>9</td></tr>
+                <tr><th scope="row">Степень числа 2</th><td>16</td><td>32</td><td>512</td></tr>
+              </tbody>
+            </table>
+            <p>Сегодня логарифм помогает узнать, когда удвоится вклад или колония бактерий и когда при радиоактивном распаде останется половина вещества. Логарифмические шкалы вмещают большие диапазоны: так устроены децибелы, шкалы магнитуд землетрясений и pH. В музыке каждая октава соответствует удвоению частоты. А при поиске в отсортированном массиве логарифм подсказывает, сколько раз придётся делить область поиска пополам.</p>
             <p class="source"><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Napier/">О работе Непера</a> и <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/l/">происхождении слова</a> в архиве MacTutor.</p>
           </section>
           <section id="definition">
             <h2>Логарифм — это показатель степени</h2>
-            <p>В записи <span class="math">2<sup>3</sup> = 8</span> число 2 — основание, 3 — показатель степени, а 8 — результат. Если нам даны 2 и 8 и мы ищем показатель, этот вопрос удобно записать как <span class="math">log<sub>2</sub> 8</span>. Читаем «логарифм восьми по основанию два».</p>
+            <p>Прочитаем таблицу в обратную сторону. Видим 8 и спрашиваем: «В какую степень надо возвести 2, чтобы получить 8?» Из <span class="math">2<sup>3</sup> = 8</span> читаем ответ: <span class="math">log<sub>2</sub> 8 = 3</span>. Это «логарифм восьми по основанию два».</p>
             <p class="formula math">log<sub>a</sub> b = c ⇔ a<sup>c</sup> = b</p>
-            <p>Знак ⇔ читается «тогда и только тогда». Если известна запись слева, можно перейти к записи справа, и наоборот. Число <i>a</i> пишут внизу, это <strong>основание</strong> логарифма. Число <i>b</i> — <strong>аргумент</strong>. Число <i>c</i> — значение логарифма, тот самый показатель, который мы ищем.</p>
+            <p>Внизу стоит <strong>основание</strong> <i>a</i>, рядом — <strong>аргумент</strong> <i>b</i>, а ответ <i>c</i> — искомый показатель. Знак ⇔ говорит, что обе записи выражают одно и то же.</p>
             <table class="powers">
               <tbody>
                 <tr><th scope="row">Показатель</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
                 <tr><th scope="row">Степень числа 2</th><td>1/4</td><td>1/2</td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
               </tbody>
             </table>
-            <p>У отрицательного показателя простой смысл. <span class="math">2<sup>−2</sup> = 1/2<sup>2</sup> = 1/4</span>, поэтому <span class="math">log<sub>2</sub>(1/4) = −2</span>. Встречаются и дробные ответы. Так как <span class="math">9<sup>1/2</sup> = √9 = 3</span>, то <span class="math">log<sub>9</sub> 3 = 1/2</span>.</p>
-            <h3 class="property">Когда логарифм существует</h3>
-            <ul>
-              <li><strong class="math">a &gt; 0</strong>. Положительное основание можно возводить в любую действительную степень. Например, у записи <span class="math">(−2)<sup>1/2</sup></span> нет действительного значения.</li>
-              <li><strong class="math">a ≠ 1</strong>. Любая степень единицы равна 1, поэтому показатель по результату однозначно определить нельзя.</li>
-              <li><strong class="math">b &gt; 0</strong>. Степень положительного числа всегда положительна, поэтому в действительных числах <span class="math">log<sub>2</sub> 0</span> и <span class="math">log<sub>2</sub>(−8)</span> не существуют.</li>
-            </ul>
-            <p>Если все три условия выполнены, есть ровно один действительный показатель <i>c</i>, при котором <span class="math">a<sup>c</sup> = b</span>.</p>
-            <p><span class="math">lg b</span> означает <span class="math">log<sub>10</sub> b</span>, а <span class="math">ln b</span> означает <span class="math">log<sub>e</sub> b</span>, где <span class="math">e ≈ 2,718</span>.</p>
-
-
+            <p>Каждый шаг вправо в таблице умножает число на 2, а шаг влево делит на 2. Поэтому из единицы за два шага влево получаем <span class="math">1/4 = 2<sup>−2</sup></span> и читаем <span class="math">log<sub>2</sub>(1/4) = −2</span>. Возможен и дробный показатель. Например, <span class="math">9<sup>1/2</sup> = √9 = 3</span>, поэтому <span class="math">log<sub>9</sub> 3 = 1/2</span>.</p>
     <fieldset class="quiz">
       <legend>Чему равен <span class="math">log<sub>2</sub>(1/8)</span>?</legend>
       <div class="answers">
@@ -132,11 +129,18 @@
         <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">1/3</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason"><span class="math">2<sup>−3</sup> = 1/8</span>, значит <span class="math">log<sub>2</sub>(1/8) = −3</span>.</template>
+      <template class="reason">Нужно трижды разделить единицу на 2. Значит, <span class="math">2<sup>−3</sup> = 1/8</span>, а <span class="math">log<sub>2</sub>(1/8) = −3</span>.</template>
       <template class="hint">Вспомните, что <span class="math">2<sup>3</sup> = 8</span> и что отрицательный показатель даёт обратное число.</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">2<sup>−3</sup> = 1/8</span>, значит <span class="math">log<sub>2</sub>(1/8) = −3</span>.</p></details></noscript>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Нужно трижды разделить единицу на 2. Значит, <span class="math">2<sup>−3</sup> = 1/8</span>, а <span class="math">log<sub>2</sub>(1/8) = −3</span>.</p></details></noscript>
     </fieldset>
-
+            <h3 class="property" id="domain">Когда логарифм существует</h3>
+            <p>Попробуем сделать то же с другими основаниями. Если взять <span class="math">0,5</span>, шаг с показателем <span class="math">−1</span> даёт обратное число, а два таких шага дают <span class="math">0,5<sup>−2</sup> = 4</span>. Значит, <span class="math">log<sub>0,5</sub> 4 = −2</span>. Что будет с основанием 1? Все его степени равны 1, поэтому восстановить показатель однозначно невозможно.</p>
+            <ul>
+              <li><strong class="math">a &gt; 0</strong>. При положительном основании определена любая действительная степень. Например, у записи <span class="math">(−2)<sup>1/2</sup></span> действительного значения нет.</li>
+              <li><strong class="math">a ≠ 1</strong>. Единица в любой степени даёт одно и то же число.</li>
+              <li><strong class="math">b &gt; 0</strong>. Степень положительного основания всегда положительна. Ни ноль, ни отрицательное число так получить нельзя.</li>
+            </ul>
+            <p>При этих условиях есть ровно один показатель <span class="math">c</span>, для которого <span class="math">a<sup>c</sup> = b</span>. Запись <span class="math">lg b</span> означает <span class="math">log<sub>10</sub> b</span>, а <span class="math">ln b</span> — <span class="math">log<sub>e</sub> b</span>, где <span class="math">e ≈ 2,718</span>. Основание <span class="math">e</span> естественно возникает в задачах о непрерывном росте и часто используется в математическом анализе.</p>
     <fieldset class="quiz">
       <legend>Какой логарифм существует?</legend>
       <div class="answers">
@@ -145,32 +149,49 @@
         <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">log<sub>0,5</sub> 2</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason">Основание 0,5 положительно и отлично от 1. Аргумент 2 положителен. Здесь <span class="math">0,5<sup>−1</sup> = 2</span>.</template>
-      <template class="hint">Проверьте отдельно основание и аргумент.</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p>Основание 0,5 положительно и отлично от 1. Аргумент 2 положителен. Здесь <span class="math">0,5<sup>−1</sup> = 2</span>.</p></details></noscript>
+      <template class="reason">Основание 0,5 положительно и отлично от 1, аргумент 2 положителен. И действительно, <span class="math">0,5<sup>−1</sup> = 2</span>.</template>
+      <template class="hint">Проверьте основание и аргумент отдельно.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Основание 0,5 положительно и отлично от 1, аргумент 2 положителен. И действительно, <span class="math">0,5<sup>−1</sup> = 2</span>.</p></details></noscript>
+    </fieldset>
+            <h3 class="property" id="estimate">Не все логарифмы целые</h3>
+            <p>В таблице целых степеней двойки нет числа 10. Но <span class="math">2<sup>3</sup> = 8</span>, а <span class="math">2<sup>4</sup> = 16</span>. Между показателями 3 и 4 степень двойки непрерывно растёт от 8 до 16 и ровно один раз проходит через 10. Значит, <span class="math">3 &lt; log<sub>2</sub> 10 &lt; 4</span>. Логарифм может быть дробью или иррациональным числом. Для прикидки часто достаточно найти две соседние степени.</p>
+    <fieldset class="quiz">
+      <legend>Между какими соседними целыми числами лежит <span class="math">log<sub>3</sub> 20</span>?</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">1 и 2</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">2 и 3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3 и 4</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason">Имеем <span class="math">3<sup>2</sup> = 9 &lt; 20 &lt; 27 = 3<sup>3</sup></span>, поэтому искомый показатель между 2 и 3.</template>
+      <template class="hint">Выпишите несколько степеней тройки и найдите две соседние, между которыми стоит 20.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Имеем <span class="math">3<sup>2</sup> = 9 &lt; 20 &lt; 27 = 3<sup>3</sup></span>, поэтому искомый показатель между 2 и 3.</p></details></noscript>
     </fieldset>
           </section>
           <section id="properties">
             <h2>Свойства логарифмов</h2>
-            <p>Во всех формулах основание положительно и отлично от 1, а буквы <i>x</i> и <i>y</i> обозначают положительные числа.</p>
-
-<div class="property" id="one"><h3>Логарифм единицы</h3><p class="formula math">log<sub>a</sub> 1 = 0</p><p>При любом допустимом основании <span class="math">a<sup>0</sup> = 1</span>. Например, <span class="math">log<sub>7</sub> 1 = 0</span>.</p>
-
+            <p>Снова воспользуемся таблицей и посмотрим, что происходит с показателями. В формулах ниже основание положительно и отлично от 1, а <span class="math">x</span> и <span class="math">y</span> положительны.</p>
+            <div class="property" id="one">
+              <h3>Логарифм единицы</h3>
+            <p>Сколько удвоений нужно, чтобы из единицы получить единицу? Ноль: мы уже на месте. С любым допустимым основанием ответ тот же, поскольку <span class="math">a<sup>0</sup> = 1</span>.</p>
+            <p class="formula math">log<sub>a</sub> 1 = 0</p>
     <fieldset class="quiz">
-      <legend>Чему равен <span class="math">log<sub>4</sub> 1</span>?</legend>
+      <legend>Чему равен <span class="math">log<sub>0,5</sub> 1</span>?</legend>
       <div class="answers">
         <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">0</span></button>
         <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">1</span></button>
-        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">4</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">0,5</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason"><span class="math">4<sup>0</sup> = 1</span>.</template>
-      <template class="hint">Подберите показатель, при котором степень числа 4 равна единице.</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">4<sup>0</sup> = 1</span>.</p></details></noscript>
+      <template class="reason">Показатель 0 даёт единицу и при дробном основании: <span class="math">0,5<sup>0</sup> = 1</span>.</template>
+      <template class="hint">Какой показатель превращает любое положительное основание в 1?</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Показатель 0 даёт единицу и при дробном основании: <span class="math">0,5<sup>0</sup> = 1</span>.</p></details></noscript>
     </fieldset>
-</div>
-<div class="property" id="base"><h3>Логарифм основания</h3><p class="formula math">log<sub>a</sub> a = 1</p><p>Степень с показателем 1 равна самому основанию. Например, <span class="math">log<sub>6</sub> 6 = 1</span>.</p>
-
+            </div>
+            <div class="property" id="base">
+              <h3>Логарифм основания</h3>
+            <p>А сколько шагов от единицы до самого основания? Один шаг умножает единицу на <span class="math">a</span>. Поэтому <span class="math">a<sup>1</sup> = a</span>.</p>
+            <p class="formula math">log<sub>a</sub> a = 1</p>
     <fieldset class="quiz">
       <legend>Чему равен <span class="math">log<sub>9</sub> 9</span>?</legend>
       <div class="answers">
@@ -179,61 +200,72 @@
         <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">1</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason"><span class="math">9<sup>1</sup> = 9</span>.</template>
-      <template class="hint">Основание и аргумент совпадают. Какой показатель оставляет число без изменений?</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">9<sup>1</sup> = 9</span>.</p></details></noscript>
+      <template class="reason">Один шаг приводит из 1 в 9, потому что <span class="math">9<sup>1</sup> = 9</span>.</template>
+      <template class="hint">В какую степень нужно возвести 9, чтобы получить 9?</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Один шаг приводит из 1 в 9, потому что <span class="math">9<sup>1</sup> = 9</span>.</p></details></noscript>
     </fieldset>
-</div>
-<div class="property" id="product"><h3>Логарифм произведения</h3><p class="formula math">log<sub>a</sub>(xy) = log<sub>a</sub> x + log<sub>a</sub> y</p><p>При умножении степеней одного основания их показатели складываются. Например, <span class="math">8 · 4 = 2<sup>3</sup> · 2<sup>2</sup> = 2<sup>5</sup></span>. Значит, <span class="math">log<sub>2</sub>(8 · 4) = 3 + 2 = 5</span>.</p>
-
+            </div>
+            <div class="property" id="product">
+              <h3>Логарифм произведения</h3>
+            <p>В начале урока мы умножили 16 на 32 и сложили 4 и 5. Почему это работает? Если <span class="math">x = a<sup>m</sup></span> и <span class="math">y = a<sup>n</sup></span>, при умножении получаем <span class="math">xy = a<sup>m+n</sup></span>. Показатель произведения — сумма исходных показателей.</p>
+            <p class="formula math">log<sub>a</sub>(xy) = log<sub>a</sub> x + log<sub>a</sub> y</p>
+            <p>Формула работает в обе стороны. Если удобнее перемножить аргументы, можно собрать два логарифма в один.</p>
     <fieldset class="quiz">
-      <legend>Чему равен <span class="math">log<sub>2</sub>(2 · 16)</span>?</legend>
+      <legend>Чему равна сумма <span class="math">log<sub>6</sub> 2 + log<sub>6</sub> 3</span>?</legend>
       <div class="answers">
-        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">6</span></button>
-        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">5</span></button>
-        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">log<sub>6</sub> 5</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">1</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">2</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason"><span class="math">log<sub>2</sub> 2 + log<sub>2</sub> 16 = 1 + 4 = 5</span>.</template>
-      <template class="hint">Сначала найдите показатели для 2 и 16. Что происходит с ними при умножении степеней?</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>2</sub> 2 + log<sub>2</sub> 16 = 1 + 4 = 5</span>.</p></details></noscript>
+      <template class="reason">Объединим слагаемые: <span class="math">log<sub>6</sub> 2 + log<sub>6</sub> 3 = log<sub>6</sub>(2 · 3) = log<sub>6</sub> 6 = 1</span>.</template>
+      <template class="hint">Соберите два логарифма с одним основанием в один. Под знаком логарифма получится произведение.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Объединим слагаемые: <span class="math">log<sub>6</sub> 2 + log<sub>6</sub> 3 = log<sub>6</sub>(2 · 3) = log<sub>6</sub> 6 = 1</span>.</p></details></noscript>
     </fieldset>
-<details><summary>А если под логарифмом сумма?</summary><p>Возьмём 2 и 4. <span class="math">log<sub>2</sub>(2 + 4) = log<sub>2</sub> 6</span>, тогда как <span class="math">log<sub>2</sub> 2 + log<sub>2</sub> 4 = 3</span>. Но <span class="math">2<sup>3</sup> = 8</span>. Правило сложения логарифмов работает для произведения.</p></details>
-</div>
-<div class="property" id="quotient"><h3>Логарифм частного</h3><p class="formula math">log<sub>a</sub>(x/y) = log<sub>a</sub> x − log<sub>a</sub> y</p><p>При делении степеней одного основания показатели вычитаются. Например, <span class="math">log<sub>3</sub>(81/3) = 4 − 1 = 3</span>, потому что <span class="math">81 = 3<sup>4</sup></span> и <span class="math">3 = 3<sup>1</sup></span>.</p>
-
+            <details><summary>А если под логарифмом сумма?</summary>            <p>Возьмём 4 и 4. Тогда <span class="math">log<sub>2</sub>(4 + 4) = log<sub>2</sub> 8 = 3</span>, а <span class="math">log<sub>2</sub> 4 + log<sub>2</sub> 4 = 2 + 2 = 4</span>. Сумма аргументов и произведение аргументов дают разные результаты.</p>
+            </details>
+            </div>
+            <div class="property" id="quotient">
+              <h3>Логарифм частного</h3>
+            <p>Теперь пойдём по таблице влево. Что сделает деление на 8 с логарифмом по основанию 2? Деление на <span class="math">8 = 2<sup>3</sup></span> возвращает на три шага назад. В общем случае, если <span class="math">x = a<sup>m</sup></span> и <span class="math">y = a<sup>n</sup></span>, то <span class="math">x/y = a<sup>m−n</sup></span>.</p>
+            <p class="formula math">log<sub>a</sub>(x/y) = log<sub>a</sub> x − log<sub>a</sub> y</p>
     <fieldset class="quiz">
-      <legend>Чему равен <span class="math">log<sub>2</sub>(32/8)</span>?</legend>
+      <legend>Чему равна разность <span class="math">log<sub>2</sub> 12 − log<sub>2</sub> 3</span>?</legend>
       <div class="answers">
         <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">2</span></button>
         <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">−2</span></button>
-        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">8</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">log<sub>2</sub> 9</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason"><span class="math">log<sub>2</sub> 32 − log<sub>2</sub> 8 = 5 − 3 = 2</span>.</template>
-      <template class="hint">Из логарифма числителя вычтите логарифм знаменателя.</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>2</sub> 32 − log<sub>2</sub> 8 = 5 − 3 = 2</span>.</p></details></noscript>
+      <template class="reason">Объединим логарифмы: <span class="math">log<sub>2</sub> 12 − log<sub>2</sub> 3 = log<sub>2</sub>(12/3) = log<sub>2</sub> 4 = 2</span>.</template>
+      <template class="hint">Разность логарифмов с одним основанием можно записать одним логарифмом. Что получится в его аргументе?</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Объединим логарифмы: <span class="math">log<sub>2</sub> 12 − log<sub>2</sub> 3 = log<sub>2</sub>(12/3) = log<sub>2</sub> 4 = 2</span>.</p></details></noscript>
     </fieldset>
-</div>
-<div class="property" id="power"><h3>Логарифм степени</h3><p class="formula math">log<sub>a</sub>(x<sup>r</sup>) = r · log<sub>a</sub> x</p><p>При возведении степени в степень показатели перемножаются. Например, <span class="math">log<sub>2</sub>(8<sup>2</sup>) = 2 · log<sub>2</sub> 8 = 2 · 3 = 6</span>. Здесь <i>r</i> может быть любым действительным числом, в том числе отрицательным или дробным.</p>
-
+            </div>
+            <div class="property" id="power">
+              <h3>Логарифм степени</h3>
+            <p>Число 8 — три удвоения от единицы. В <span class="math">8<sup>3</sup> = 8 · 8 · 8</span> таких тройных шагов три, значит, всего девять. Через степени это <span class="math">(2<sup>3</sup>)<sup>3</sup> = 2<sup>9</sup></span>. Если <span class="math">x = a<sup>m</sup></span>, то при возведении в степень <span class="math">r</span> получаем <span class="math">(a<sup>m</sup>)<sup>r</sup> = a<sup>mr</sup></span>.</p>
+            <p class="formula math">log<sub>a</sub>(x<sup>r</sup>) = r · log<sub>a</sub> x</p>
+            <p>Это верно и для отрицательного или дробного <span class="math">r</span>. Например, квадратный корень делит логарифм аргумента пополам.</p>
     <fieldset class="quiz">
-      <legend>Чему равен <span class="math">log<sub>3</sub>(9<sup>3</sup>)</span>?</legend>
+      <legend>Известно, что <span class="math">log<sub>5</sub> 2 = t</span>. Чему равен <span class="math">log<sub>5</sub> 8</span>?</legend>
       <div class="answers">
-        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">5</span></button>
-        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">8</span></button>
-        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">6</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">t + 3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">t<sup>3</sup></span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">3t</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason"><span class="math">3 · log<sub>3</sub> 9 = 3 · 2 = 6</span>.</template>
-      <template class="hint">Вынесите показатель 3 перед логарифмом и найдите логарифм девяти.</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">3 · log<sub>3</sub> 9 = 3 · 2 = 6</span>.</p></details></noscript>
+      <template class="reason">Поскольку <span class="math">8 = 2<sup>3</sup></span>, получаем <span class="math">log<sub>5</sub> 8 = 3 · log<sub>5</sub> 2 = 3t</span>.</template>
+      <template class="hint">Запишите 8 как степень двойки и вынесите показатель перед логарифмом.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Поскольку <span class="math">8 = 2<sup>3</sup></span>, получаем <span class="math">log<sub>5</sub> 8 = 3 · log<sub>5</sub> 2 = 3t</span>.</p></details></noscript>
     </fieldset>
-</div>
-<div class="property" id="identity"><h3>Основное логарифмическое тождество</h3><p class="formula math">a<sup>logₐ x</sup> = x</p><p>Логарифм даёт показатель, а возведение в степень с тем же основанием возвращает аргумент. Например, <span class="math">2<sup>log₂ 7</sup> = 7</span>, даже если мы не вычислили <span class="math">log<sub>2</sub> 7</span>.</p>
-
+            </div>
+            <div class="property" id="identity">
+              <h3>Основное логарифмическое тождество</h3>
+            <p>Нужно получить 7, возводя 2 в степень. Показатель уже назван: <span class="math">log<sub>2</sub> 7</span>. Зачем вычислять его приближённо, если нам нужен только результат? По определению эта степень двойки сразу даёт 7.</p>
+            <p class="formula math">a<sup>log<sub>a</sub> x</sup> = x</p>
     <fieldset class="quiz">
-      <legend>Чему равен <span class="math">3<sup>log₃ 11</sup></span>?</legend>
+      <legend>Чему равно <span class="math">3<sup>log₃ 11</sup></span>?</legend>
       <div class="answers">
         <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">11</span></button>
         <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3</span></button>
@@ -241,34 +273,35 @@
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
       <template class="reason"><span class="math">log<sub>3</sub> 11</span> — именно тот показатель, который превращает 3 в 11.</template>
-      <template class="hint">Прочитайте показатель как вопрос о степени числа 3.</template>
+      <template class="hint">Прочитайте показатель как вопрос: в какую степень возвести 3, чтобы получить 11?</template>
       <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>3</sub> 11</span> — именно тот показатель, который превращает 3 в 11.</p></details></noscript>
     </fieldset>
-</div>
-<div class="property" id="change"><h3>Переход к другому основанию</h3><p class="formula math">log<sub>a</sub> x = log<sub>c</sub> x / log<sub>c</sub> a</p><p>Здесь <span class="math">c &gt; 0</span> и <span class="math">c ≠ 1</span>. Пусть <span class="math">t = log<sub>a</sub> x</span>. Тогда <span class="math">a<sup>t</sup> = x</span>. Возьмём логарифм по основанию <i>c</i> обеих частей и применим свойство степени. Получим <span class="math">t · log<sub>c</sub> a = log<sub>c</sub> x</span>. Остаётся разделить на <span class="math">log<sub>c</sub> a</span>, который отличен от нуля.</p>
-
+            </div>
+            <div class="property" id="change">
+              <h3>Переход к другому основанию</h3>
+            <p>До 8 от единицы нужны три шага с умножением на 2. Что, если шагом считать умножение на 4? Так как <span class="math">4 = 2<sup>2</sup></span>, в одном шаге по основанию 4 помещаются два шага по основанию 2. Поэтому для того же результата нужно <span class="math">log<sub>2</sub> 8 / log<sub>2</sub> 4 = 3/2</span> шага.</p>
+            <p>В общем случае пусть <span class="math">t = log<sub>a</sub> x</span>. Тогда <span class="math">a<sup>t</sup> = x</span>. Возьмём логарифм обеих частей по новому основанию <span class="math">c</span> и применим свойство степени: <span class="math">t · log<sub>c</sub> a = log<sub>c</sub> x</span>. Делим на <span class="math">log<sub>c</sub> a</span>. Этот логарифм отличен от нуля, ведь <span class="math">a ≠ 1</span>.</p>
+            <p class="formula math">log<sub>a</sub> x = log<sub>c</sub> x / log<sub>c</sub> a</p>
+            <p>Новое основание <span class="math">c</span> тоже должно быть положительным и отличаться от 1.</p>
     <fieldset class="quiz">
-      <legend>Найдите <span class="math">log<sub>4</sub> 8</span>, перейдя к основанию 2.</legend>
+      <legend>Найдите <span class="math">log<sub>9</sub> 27</span>, перейдя к основанию 3.</legend>
       <div class="answers">
         <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">2/3</span></button>
         <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">3/2</span></button>
         <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">3</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason"><span class="math">log<sub>2</sub> 8 = 3</span>, а <span class="math">log<sub>2</sub> 4 = 2</span>. Делим 3 на 2.</template>
-      <template class="hint">Найдите оба логарифма по основанию 2. Сохраните порядок деления.</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>2</sub> 8 = 3</span>, а <span class="math">log<sub>2</sub> 4 = 2</span>. Делим 3 на 2.</p></details></noscript>
+      <template class="reason"><span class="math">log<sub>3</sub> 27 = 3</span> и <span class="math">log<sub>3</sub> 9 = 2</span>. Делим 3 на 2.</template>
+      <template class="hint">Сколько шагов по основанию 3 до 27? Сколько таких шагов в одном шаге по основанию 9?</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">log<sub>3</sub> 27 = 3</span> и <span class="math">log<sub>3</sub> 9 = 2</span>. Делим 3 на 2.</p></details></noscript>
     </fieldset>
-<details><summary>Как посчитать на калькуляторе?</summary><p>Если есть только кнопка десятичного логарифма, введите <span class="math">lg 8 / lg 4</span>. Если есть кнопка натурального логарифма, можно ввести <span class="math">ln 8 / ln 4</span>. В обоих случаях получится 1,5.</p></details>
-</div>
+            <details><summary>Как посчитать на калькуляторе?</summary>            <p>Чтобы найти <span class="math">log<sub>4</sub> 8</span>, введите <span class="math">lg 8 / lg 4</span> или <span class="math">ln 8 / ln 4</span>. В обоих случаях получится <span class="math">1,5</span>.</p>
+            </details>
+            </div>
           </section>
           <section id="graph">
             <h2>Как выглядит график</h2>
-            <p>На графике <span class="math">y = log<sub>a</sub> x</span> по горизонтали откладываем аргумент <i>x</i>, по вертикали — показатель степени <i>y</i>. При любом допустимом основании график проходит через точку <span class="math">(1; 0)</span>. Точка <span class="math">(a; 1)</span> лежит на графике, потому что <span class="math">log<sub>a</sub> a = 1</span>.</p>
-            <ul>
-              <li>При <span class="math">a &gt; 1</span> логарифм возрастает. Большему аргументу соответствует больший логарифм.</li>
-              <li>При <span class="math">0 &lt; a &lt; 1</span> логарифм убывает. Большему аргументу соответствует меньший логарифм.</li>
-            </ul>
+            <p>Изобразим таблицу степеней на плоскости. У точки <span class="math">(8; 3)</span> на графике <span class="math">y = log<sub>2</sub> x</span> первая координата — результат, вторая — показатель. На графике <span class="math">y = 2<sup>x</sup></span> той же паре чисел соответствует точка <span class="math">(3; 8)</span>. Перестановка координат отражает график относительно прямой <span class="math">y = x</span>. Поэтому положительные значения показательной функции становятся допустимыми аргументами логарифма: <span class="math">x &gt; 0</span>.</p>
             <figure class="graph">
               <div class="graph-controls" role="group" aria-label="Основание логарифма">
                 <button type="button" class="graph-control" data-base="2" aria-pressed="true">Основание 2</button>
@@ -277,8 +310,9 @@
               <canvas aria-hidden="true"></canvas>
               <figcaption aria-live="polite">При основании 2 график возрастает и проходит через точки (1; 0), (2; 1), (4; 2).</figcaption>
             </figure>
-
-
+            <p>Переключите основание. При <span class="math">a &gt; 1</span> график строго возрастает, а при <span class="math">0 &lt; a &lt; 1</span> строго убывает. Оба проходят через <span class="math">(1; 0)</span> и через свою точку <span class="math">(a; 1)</span>.</p>
+            <p>Слева граница <span class="math">x = 0</span>. Вспомните отрицательные степени: <span class="math">1/2, 1/4, 1/8</span> всё ближе к нулю, а их логарифмы по основанию 2 равны <span class="math">−1, −2, −3</span> и уходят всё ниже. При основании между 0 и 1 у той же границы график уходит вверх. Прямая <span class="math">x = 0</span> — вертикальная асимптота.</p>
+            <p>Справа логарифм растёт медленно. Чтобы <span class="math">log<sub>2</sub> x</span> увеличился всего на 10, аргумент нужно умножить на <span class="math">2<sup>10</sup> = 1024</span>.</p>
     <fieldset class="quiz">
       <legend>Какой логарифм больше, <span class="math">log<sub>1/2</sub> 2</span> или <span class="math">log<sub>1/2</sub> 4</span>?</legend>
       <div class="answers">
@@ -287,18 +321,16 @@
         <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">Они равны</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason">При основании 1/2 функция убывает. Можно проверить по степеням. Получаются <span class="math">−1</span> и <span class="math">−2</span>.</template>
+      <template class="reason">При основании 1/2 функция убывает. Можно проверить по степеням: получаются <span class="math">−1</span> и <span class="math">−2</span>.</template>
       <template class="hint">Основание меньше единицы. В какую сторону идёт график слева направо?</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p>При основании 1/2 функция убывает. Можно проверить по степеням. Получаются <span class="math">−1</span> и <span class="math">−2</span>.</p></details></noscript>
+      <noscript><details><summary>Посмотреть ответ</summary><p>При основании 1/2 функция убывает. Можно проверить по степеням: получаются <span class="math">−1</span> и <span class="math">−2</span>.</p></details></noscript>
     </fieldset>
           </section>
           <section id="practice">
             <h2>Первые уравнения</h2>
-            <p>Решим <span class="math">log<sub>2</sub>(x − 1) = 3</span>. Сначала найдём область допустимых значений (ОДЗ). Под логарифмом должно быть положительное число, поэтому <span class="math">x − 1 &gt; 0</span>, то есть <span class="math">x &gt; 1</span>.</p>
+            <p>В уравнении <span class="math">log<sub>2</sub>(x − 1) = 3</span> спросим: какой аргумент даёт показатель 3? Сначала убедимся, что у логарифма есть смысл. Требуется <span class="math">x − 1 &gt; 0</span>, то есть <span class="math">x &gt; 1</span>. Это область допустимых значений (ОДЗ).</p>
             <p class="formula math">x − 1 = 2<sup>3</sup> = 8, откуда x = 9.</p>
             <p>Число 9 подходит по ОДЗ. Проверка подстановкой даёт <span class="math">log<sub>2</sub> 8 = 3</span>.</p>
-
-
     <fieldset class="quiz">
       <legend>Решите <span class="math">log<sub>3</sub>(x + 2) = 2</span>.</legend>
       <div class="answers">
@@ -311,7 +343,20 @@
       <template class="hint">Перепишите уравнение в виде степени. Основание 3, показатель 2.</template>
       <noscript><details><summary>Посмотреть ответ</summary><p><span class="math">x + 2 = 3<sup>2</sup> = 9</span>, значит <span class="math">x = 7</span>. Аргумент 9 положителен.</p></details></noscript>
     </fieldset>
-
+            <p>А что, если по обе стороны стоят логарифмы? На строго возрастающем графике <span class="math">y = log<sub>2</sub> x</span> точкам с разными аргументами соответствуют разные высоты. Значит, у равных логарифмов по основанию 2 аргументы равны, если оба аргумента положительны.</p>
+    <fieldset class="quiz">
+      <legend>Решите <span class="math">log<sub>2</sub>(x + 3) = log<sub>2</sub>(2x − 1)</span>.</legend>
+      <div class="answers">
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">x = 2</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="false"><span class="math">x = 3</span></button>
+        <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">x = 4</span></button>
+      </div>
+      <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+      <template class="reason">Оба аргумента должны быть положительными, поэтому <span class="math">x &gt; 1/2</span>. Из <span class="math">x + 3 = 2x − 1</span> получаем <span class="math">x = 4</span>. Оба аргумента при этом равны 7.</template>
+      <template class="hint">Найдите ОДЗ и приравняйте аргументы. Почему это можно сделать, подсказывает график.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>Оба аргумента должны быть положительными, поэтому <span class="math">x &gt; 1/2</span>. Из <span class="math">x + 3 = 2x − 1</span> получаем <span class="math">x = 4</span>. Оба аргумента при этом равны 7.</p></details></noscript>
+    </fieldset>
+            <p>Следующая задача соединяет два приёма. Сначала найдите, при каких <span class="math">x</span> оба логарифма существуют. Затем соберите сумму в один логарифм и вернитесь к степени.</p>
     <fieldset class="quiz">
       <legend>Решите <span class="math">log<sub>2</sub> x + log<sub>2</sub>(x − 2) = 3</span>.</legend>
       <div class="answers">
@@ -320,9 +365,9 @@
         <button type="button" class="answer" aria-pressed="false" data-correct="true"><span class="math">x = 4</span></button>
       </div>
       <p class="feedback" aria-live="polite" aria-atomic="true"></p>
-      <template class="reason">ОДЗ <span class="math">x &gt; 2</span>. После объединения логарифмов получаем <span class="math">x(x − 2) = 8</span>, то есть <span class="math">(x − 4)(x + 2) = 0</span>. Подходит только <span class="math">x = 4</span>.</template>
-      <template class="hint">Оба аргумента должны быть положительными. Затем объедините логарифмы и проверьте каждый корень по ОДЗ.</template>
-      <noscript><details><summary>Посмотреть ответ</summary><p>ОДЗ <span class="math">x &gt; 2</span>. После объединения логарифмов получаем <span class="math">x(x − 2) = 8</span>, то есть <span class="math">(x − 4)(x + 2) = 0</span>. Подходит только <span class="math">x = 4</span>.</p></details></noscript>
+      <template class="reason">ОДЗ <span class="math">x &gt; 2</span>. После объединения получаем <span class="math">x(x − 2) = 8</span>, или <span class="math">(x − 4)(x + 2) = 0</span>. При <span class="math">x = −2</span> произведение <span class="math">(−2) · (−4) = 8</span> выполняется, но оба исходных аргумента отрицательны. Уравнение с произведением этого не учитывает. По ОДЗ подходит только <span class="math">x = 4</span>.</template>
+      <template class="hint">Оба аргумента должны быть положительными. Объедините логарифмы и проверьте каждый полученный корень по ОДЗ.</template>
+      <noscript><details><summary>Посмотреть ответ</summary><p>ОДЗ <span class="math">x &gt; 2</span>. После объединения получаем <span class="math">x(x − 2) = 8</span>, или <span class="math">(x − 4)(x + 2) = 0</span>. При <span class="math">x = −2</span> произведение <span class="math">(−2) · (−4) = 8</span> выполняется, но оба исходных аргумента отрицательны. Уравнение с произведением этого не учитывает. По ОДЗ подходит только <span class="math">x = 4</span>.</p></details></noscript>
     </fieldset>
             <details class="lesson-end">
               <summary>Задача со звёздочкой</summary>
