@@ -9,18 +9,76 @@
   <link rel="canonical" href="https://bakhadov.ru/lab/logarithms/">
   <link rel="stylesheet" href="../lab.css">
   <style>
-    .lesson { max-width: 1030px; }
-    .lesson-hero { padding: clamp(40px, 8vw, 94px) 0 32px; }
-    .lesson-hero h1 { font-size: clamp(36px, 6.5vw, 76px); }
-    .lesson-hero > p { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); margin-top: 16px; }
-    .hero-pair { display: flex; flex-wrap: wrap; align-items: center; gap: .25em .65em; color: var(--gold-light); font-size: clamp(25px, 5vw, 43px); margin-top: 25px; }
-    .lesson-layout { display: grid; grid-template-columns: minmax(155px, 195px) minmax(0, 1fr); gap: clamp(24px, 6vw, 80px); border-top: 1px solid var(--line); padding-bottom: 48px; }
-    .contents { align-self: start; position: sticky; top: 24px; padding-top: 28px; font-size: .88rem; }
-    .contents ul { list-style: none; padding: 0; margin: 10px 0; }
-    .contents a { display: inline-block; padding: 6px 0; color: var(--muted); }
-    .contents a:hover, .lesson footer a, .lesson-text a { color: var(--gold-light); }
-    .lesson-text { min-width: 0; font-size: clamp(1rem, 1.8vw, 1.09rem); line-height: 1.75; }
-    .lesson-text > section { margin-top: 42px; scroll-margin-top: 20px; }
+    body {
+      --bg: #141d21;
+      --surface: #1c292c;
+      --ink: #f3ebdc;
+      --muted: #b8c5bd;
+      --gold-light: #efce90;
+      --sage: #8ba99d;
+      --line: #465957;
+    }
+    .lesson { max-width: 940px; }
+    .lesson .header { padding: 18px 0; }
+    .lesson .brand { color: var(--gold-light); font: 600 .88rem var(--body); }
+    .lesson .header a:hover { color: var(--gold-light); }
+    .lesson-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .84fr);
+      gap: 20px 32px;
+      align-items: center;
+      padding: 31px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .lesson-hero h1 {
+      font: 400 clamp(40px, 6.2vw, 65px)/1.04 Georgia, serif;
+      letter-spacing: -.037em;
+    }
+    .lesson-hero p { font-size: clamp(17px, 2.1vw, 20px); color: var(--muted); margin-top: 13px; line-height: 1.45; }
+    .conversion {
+      margin: 0;
+      padding: 13px 18px 15px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .conversion-equation, .conversion-arrows {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr);
+      align-items: center;
+    }
+    .conversion-equation { font-size: clamp(25px, 3.4vw, 37px); line-height: 1.28; color: var(--gold-light); }
+    .conversion-equation span:nth-child(even) { font-size: .64em; color: var(--muted); }
+    .conversion-arrows { color: var(--sage); font-size: 15px; line-height: 1.3; }
+    .conversion-arrows span:nth-child(2) { grid-column: 3; }
+    .conversion-arrows span:nth-child(3) { grid-column: 5; }
+    .conversion figcaption { color: var(--muted); font-size: .82rem; margin-top: 7px; }
+    .lesson-layout { padding-bottom: 48px; }
+    .contents { position: sticky; z-index: 1; top: 0; background: var(--bg); font-size: .84rem; }
+    .contents ul { display: flex; flex-wrap: wrap; gap: 0 21px; list-style: none; margin: 0; padding: 10px 0; }
+    .contents a { display: inline-flex; min-height: 44px; align-items: center; padding: 4px 0; color: var(--muted); }
+    .contents a:hover, .contents a[aria-current], .lesson footer a, .lesson-text a { color: var(--gold-light); }
+    .contents a[aria-current] { font-weight: 700; }
+    .lesson-text { min-width: 0; font-size: clamp(1rem, 1.8vw, 1.09rem); line-height: 1.72; }
+    .lesson-text > section { margin: 42px auto 0; max-width: 740px; scroll-margin-top: 72px; }
+    .lesson-text > #history { max-width: none; margin-top: 19px; }
+    .history-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 18px 34px; }
+    .history-grid h2 { font: 400 clamp(25px, 3.8vw, 33px)/1.15 Georgia, serif; }
+    .history-grid .story { line-height: 1.53; }
+    .history-check {
+      align-self: start;
+      min-width: 0;
+      padding: 17px;
+      background: #243330;
+      border: 1px solid #52695e;
+      border-radius: 12px;
+    }
+    .history-check h3 { font: 700 1.2rem/1.26 var(--body); }
+    .history-check .quiz { margin-top: 0; }
+    .history-check .quiz legend { color: var(--muted); font-weight: 400; line-height: 1.5; margin-bottom: 12px; }
+    .history-check .answer { font-size: .94rem; }
+    .history-context { max-width: 740px; margin: 23px auto 0; }
     .lesson-text h2 { font-size: clamp(25px, 4vw, 37px); margin-bottom: 16px; }
     .lesson-text h3 { font-size: clamp(20px, 3vw, 27px); margin-bottom: 10px; }
     .lesson-text p + p { margin-top: 12px; }
@@ -54,17 +112,22 @@
     canvas { display: block; width: 100%; height: clamp(230px, 48vw, 330px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     .graph figcaption { color: var(--muted); font-size: .88em; margin-top: 8px; }
     .lesson-end { margin-top: 36px; }
-    @media (max-width: 760px) {
-      .lesson-layout { display: block; }
-      .contents { position: static; padding-top: 16px; }
-      .contents ul { display: flex; flex-wrap: wrap; gap: 0 15px; margin-bottom: 0; }
-      .lesson-text > section { margin-top: 34px; }
+    @media (max-width: 700px) {
+      .lesson-hero, .history-grid { grid-template-columns: 1fr; }
+      .lesson-hero h1 { max-width: 14ch; }
+      .conversion { max-width: 460px; }
+      .history-context { margin-top: 17px; }
+      .contents { position: static; }
+      .contents ul { column-gap: 15px; }
+      .lesson-text > section { margin-top: 34px; scroll-margin-top: 16px; }
+      .lesson-text > #history { margin-top: 12px; }
     }
     @media print {
       .lesson { width: 100%; color: #141414; }
-      body, .formula { background: #fff; }
-      .formula, .lesson-text a, .source, .hero-pair, .lesson-hero > p { color: #141414; }
-      .lesson-layout { display: block; }
+      body, .formula, .history-check, .conversion { background: #fff; }
+      .formula, .lesson-text a, .source, .lesson-hero p, .history-check legend,
+      .conversion-equation, .conversion-equation span:nth-child(even), .conversion-arrows,
+      .conversion figcaption { color: #141414; }
       .contents, .graph-controls, .feedback, .footer { display: none; }
       .property, .quiz { break-inside: avoid; }
       .answer { color: #141414; border-color: #555; }
@@ -80,15 +143,21 @@
     </header>
     <main id="main">
       <header class="lesson-hero">
-        <h1>Логарифмы с нуля</h1>
-        <p>Как сложение помогает умножать и зачем искать показатель степени?</p>
-        <div class="hero-pair math"><span>2<sup>3</sup> = 8</span><span>⇔</span><span>log<sub>2</sub> 8 = 3</span></div>
+        <div>
+          <h1>Логарифмы с нуля</h1>
+          <p>Как сложение помогает умножать и зачем искать показатель степени?</p>
+        </div>
+        <figure class="conversion">
+          <div class="conversion-equation math"><span>16</span><span>×</span><span>32</span><span>=</span><span>512</span></div>
+          <div class="conversion-arrows" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span></div>
+          <div class="conversion-equation math"><span>4</span><span>+</span><span>5</span><span>=</span><span>9</span></div>
+          <figcaption>Снизу — показатели степеней двойки</figcaption>
+        </figure>
       </header>
       <div class="lesson-layout">
         <nav class="contents" aria-label="Оглавление">
-          <strong>В этом уроке</strong>
           <ul>
-            <li><a href="#history">Короткая история</a></li>
+            <li><a href="#history" aria-current="location">Короткая история</a></li>
             <li><a href="#definition">Определение</a></li>
             <li><a href="#properties">Свойства</a></li>
             <li><a href="#graph">График</a></li>
@@ -96,18 +165,34 @@
           </ul>
         </nav>
         <div class="lesson-text">
-          <section id="history">
-            <h2>Зачем придумали логарифмы</h2>
-            <p>В 1614 году шотландский математик Джон Непер напечатал таблицы, которые помогали астрономам быстрее считать. Название «логарифм» он составил из греческих слов <i>logos</i> («отношение») и <i>arithmos</i> («число»). В более поздних таблицах можно было сложить логарифмы двух чисел и по сумме найти их произведение.</p>
-            <p>Попробуем на маленьких числах. Чтобы из единицы получить 16, нужно четыре удвоения. Умножить на 32 — ещё пять удвоений. Всего девять. В таблице ищем девятую степень двойки и получаем 512. Так <span class="math">16 · 32</span> свелось к <span class="math">4 + 5</span> и поиску числа в таблице.</p>
-            <table class="powers" aria-label="Три степени двойки">
-              <tbody>
-                <tr><th scope="row">Показатель</th><td>4</td><td>5</td><td>9</td></tr>
-                <tr><th scope="row">Степень числа 2</th><td>16</td><td>32</td><td>512</td></tr>
-              </tbody>
-            </table>
-            <p>Сегодня логарифм помогает узнать, когда удвоится вклад или колония бактерий и когда при радиоактивном распаде останется половина вещества. Логарифмические шкалы вмещают большие диапазоны: так устроены децибелы, шкалы магнитуд землетрясений и pH. В музыке каждая октава соответствует удвоению частоты. А при поиске в отсортированном массиве логарифм подсказывает, сколько раз придётся делить область поиска пополам.</p>
-            <p class="source"><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Napier/">О работе Непера</a> и <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/l/">происхождении слова</a> в архиве MacTutor.</p>
+          <section id="history" aria-labelledby="history-heading">
+            <div class="history-grid">
+              <div class="story">
+                <h2 id="history-heading">Зачем придумали логарифмы</h2>
+                <p>В 1614 году шотландский математик Джон Непер напечатал таблицы, которые помогали астрономам быстрее считать.</p>
+                <p>Попробуем на маленьких числах. Чтобы из единицы получить 16, нужно четыре удвоения. Умножить на 32 — ещё пять удвоений. Всего девять. На схеме сверху видим, что девятая степень двойки — 512. Так <span class="math">16 · 32</span> свелось к <span class="math">4 + 5</span> и поиску числа по показателю.</p>
+              </div>
+              <div class="history-check">
+                <h3>Проверьте себя</h3>
+                <fieldset class="quiz">
+                  <legend>Число разделили на 8. Как изменится его логарифм по основанию 2?</legend>
+                  <div class="answers">
+                    <button type="button" class="answer" aria-pressed="false" data-correct="true">Уменьшится на 3</button>
+                    <button type="button" class="answer" aria-pressed="false" data-correct="false">Уменьшится на 8</button>
+                    <button type="button" class="answer" aria-pressed="false" data-correct="false">Разделится на 8</button>
+                  </div>
+                  <p class="feedback" aria-live="polite" aria-atomic="true"></p>
+                  <template class="reason">Деление на <span class="math">8 = 2<sup>3</sup></span> уменьшает показатель степени двойки на 3.</template>
+                  <template class="hint">Какой степени двойки равно 8? Подумайте, на сколько удвоений нужно вернуться назад.</template>
+                  <noscript><details><summary>Посмотреть ответ</summary><p>Деление на <span class="math">8 = 2<sup>3</sup></span> уменьшает показатель степени двойки на 3.</p></details></noscript>
+                </fieldset>
+              </div>
+            </div>
+            <div class="history-context">
+              <p>Название «логарифм» Непер составил из греческих слов <i>logos</i> («отношение») и <i>arithmos</i> («число»). В более поздних таблицах можно было сложить логарифмы двух чисел и по сумме найти их произведение.</p>
+              <p>Сегодня логарифм помогает узнать, когда удвоится вклад или колония бактерий и когда при радиоактивном распаде останется половина вещества. Логарифмические шкалы вмещают большие диапазоны: так устроены децибелы, шкалы магнитуд землетрясений и pH. В музыке каждая октава соответствует удвоению частоты. А при поиске в отсортированном массиве логарифм подсказывает, сколько раз придётся делить область поиска пополам.</p>
+              <p class="source"><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Napier/">О работе Непера</a> и <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/l/">происхождении слова</a> в архиве MacTutor.</p>
+            </div>
           </section>
           <section id="definition">
             <h2>Логарифм — это показатель степени</h2>
@@ -170,7 +255,7 @@
           </section>
           <section id="properties">
             <h2>Свойства логарифмов</h2>
-            <p>Снова воспользуемся таблицей и посмотрим, что происходит с показателями. В формулах ниже основание положительно и отлично от 1, а <span class="math">x</span> и <span class="math">y</span> положительны.</p>
+            <p>Вернёмся к степеням двойки и посмотрим, что происходит с показателями. В формулах ниже основание положительно и отлично от 1, а <span class="math">x</span> и <span class="math">y</span> положительны.</p>
             <div class="property" id="one">
               <h3>Логарифм единицы</h3>
             <p>Сколько удвоений нужно, чтобы из единицы получить единицу? Ноль: мы уже на месте. С любым допустимым основанием ответ тот же, поскольку <span class="math">a<sup>0</sup> = 1</span>.</p>
@@ -382,6 +467,19 @@
   </div>
   <script>
     document.documentElement.classList.remove('no-js');
+
+    const contentsLinks = document.querySelectorAll('.contents a');
+    function markCurrentSection() {
+      const target = document.getElementById(location.hash.slice(1));
+      const section = target?.closest('.lesson-text > section');
+      const current = section ? '#' + section.id : '#history';
+      for (const link of contentsLinks) {
+        if (link.hash === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    markCurrentSection();
+    window.addEventListener('hashchange', markCurrentSection);
 
     for (const quiz of document.querySelectorAll('.quiz')) {
       const feedback = quiz.querySelector('.feedback');
