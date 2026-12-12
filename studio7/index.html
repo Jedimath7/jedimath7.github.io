@@ -6,7 +6,7 @@
 <title>Математическая студия · Михаил Бахадов</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#172746;--blue:#214cb4;--paper:#fffaf0;--step:1.42em}
+:root{--ink:#f6f3df;--blue:#ffda83;--paper:#102b2b;color-scheme:dark;--step:1.42em}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
 main{width:min(90%,460px);margin:auto;padding:clamp(18px,4svh,42px) 0}
 header{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:-.03em}
@@ -15,13 +15,13 @@ h1{font:normal min(10.55vw,54px)/1.02 Georgia,serif;letter-spacing:-.052em;margi
 em{color:var(--blue);font-size:1.19em;display:block}
 section{font:clamp(17px,4.85vw,22px)/var(--step) Georgia,serif;position:relative}
 textarea{display:block;font:inherit;color:inherit;width:100%;border:0;resize:none;overflow:hidden;padding:0;background:transparent;min-height:calc(9 * var(--step));border-radius:0}
-textarea:placeholder-shown{background:repeating-linear-gradient(transparent 0 calc(var(--step) - 1px),#cdd6df calc(var(--step) - 1px) var(--step))}
-textarea::placeholder{color:#58647a;font-style:italic;opacity:1}
+textarea:placeholder-shown{background:repeating-linear-gradient(transparent 0 calc(var(--step) - 1px),#44615c calc(var(--step) - 1px) var(--step))}
+textarea::placeholder{color:#bacfc6;font-style:italic;opacity:1}
 textarea:focus{outline:1px dashed #849bc5;outline-offset:5px}
 nav{margin-top:clamp(22px,4.5svh,42px);display:grid;gap:10px}
-p{font-size:14px;margin:0 0 3px;color:#43506a}
-a{display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:white;border-radius:12px;text-decoration:none;font-size:clamp(15px,4.1vw,18px);font-weight:bold;letter-spacing:-.02em;padding:0 17px;min-height:54px}
-a:hover{background:#153788}
+p{font-size:14px;margin:0 0 3px;color:#c4d9d2}
+a{display:flex;align-items:center;justify-content:space-between;background:#b7e5d6;color:#102b2b;border-radius:12px;text-decoration:none;font-size:clamp(15px,4.1vw,18px);font-weight:bold;letter-spacing:-.02em;padding:0 17px;min-height:54px}
+a:hover{background:#ffda83}
 a:focus-visible{outline:3px solid #d55b26;outline-offset:3px}
 a svg{width:21px;fill:currentColor}
 @media(max-height:700px) and (max-width:759px){
@@ -39,28 +39,32 @@ main{grid-template-rows:78px auto}
 
 }
 
-body{background-image:linear-gradient(90deg,#315a9510 1px,transparent 1px),linear-gradient(#315a9510 1px,transparent 1px);background-size:24px 24px}
+body{background-image:linear-gradient(90deg,#a2e0cd0b 1px,transparent 1px),linear-gradient(#a2e0cd0b 1px,transparent 1px);background-size:24px 24px}
 img{border-radius:2px;border:3px solid white;box-shadow:0 1px 5px #17274638;transform:rotate(-6deg)}
 header{gap:15px}
 h1{margin:18px 0 6px}
 em{margin-left:19%;width:fit-content;transform:rotate(-5deg);position:relative}
-em:after{content:"";position:absolute;left:-5%;width:114%;height:12%;bottom:-11%;border-top:2px solid #be4324;border-radius:50%;transform:rotate(2deg)}
+em:after{content:"";position:absolute;left:-5%;width:114%;height:12%;bottom:-11%;border-top:2px solid #ff9583;border-radius:50%;transform:rotate(2deg)}
 .race{width:100%;display:block;margin:8px 0 17px;overflow:visible;cursor:pointer;transform:rotate(-1deg)}
 .race text{font:italic 15px Georgia,serif;stroke:none;fill:currentColor}
-.cyclist text{fill:#ad391c}
-.train{transform:translateX(166px)}
-.cyclist{transform:translateX(190px)}
-@keyframes train{from{transform:translateX(13px)}}
-@keyframes cyclist{from{transform:translateX(-48px)}}
+.cyclist text{fill:#ffda83}
+.train{transform:translateX(98px)}
+.cyclist{transform:translateX(178px)}
+.race:focus-visible{outline:2px dashed var(--blue)}
+@keyframes train{0%,100%{transform:translateX(150px)}45%,60%{transform:translateX(98px)}}
+@keyframes cyclist{0%,100%{transform:translateX(62px)}45%,60%{transform:translateX(178px)}}
+@keyframes road{to{stroke-dashoffset:90}}
 @media(prefers-reduced-motion:no-preference){
-.run .train{animation:train 3.5s linear}
-.run .cyclist{animation:cyclist 3.5s linear}
+.train{animation:train 8s ease-in-out infinite}
+.cyclist{animation:cyclist 8s ease-in-out infinite}
+.road{animation:road 1s linear infinite}
+.race[aria-pressed=true] *{animation-play-state:paused}
 }
 a{border-radius:4px}
 nav{margin-top:22px}
 @media(max-width:759px) and (max-height:780px){
 main{padding:10px 0}h1{margin:9px 0 0;font-size:min(10vw,39px)}
-.race{height:clamp(54px,10svh,73px);margin:4px 0 9px}
+.race{height:clamp(74px,13svh,96px);margin:4px 0 9px}
 nav{margin-top:12px;gap:7px}section{font-size:17px;--step:1.27em}
 }
 @media(min-width:760px){
@@ -72,8 +76,8 @@ h1{margin:30px 0 0}
 <header><img src="../mikhail.jpg" alt="">Михаил Бахадов
 </header>
 <h1>Математическая <em>студия</em></h1>
-<svg class="race" viewBox="0 0 360 83" role="img" aria-label="Поезд идёт со скоростью 90 км/ч. Его обгоняет велосипедист на скорости 140 км/ч.">
-<path d="M0 35H360M0 79H360" stroke="#9aa7b8" stroke-dasharray="6 3"/>
+<svg class="race" viewBox="0 0 360 112" tabindex="0" role="button" aria-pressed="false" aria-label="Пауза. Поезд идёт со скоростью 90 км/ч. Его обгоняет велосипедист на скорости 140 км/ч. не надо так">
+<path class="road" d="M0 35H360M0 79H360" stroke="#9aa7b8" stroke-dasharray="6 3"/>
 <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <g class="train">
 <text x="0" y="26">90 км/ч</text>
@@ -81,13 +85,17 @@ h1{margin:30px 0 0}
 <path stroke-width="4" stroke-dasharray="4 6" d="M68 16h34m10 0h8"/>
 <g fill="currentColor"><circle cx="72" cy="31" r="2"/><circle cx="97" cy="31" r="2"/><circle cx="115" cy="31" r="2"/><circle cx="138" cy="31" r="2"/></g>
 </g>
-<g class="cyclist" color="#214cb4">
+<g class="cyclist" color="#ffda83">
 <text x="49" y="70" fill="#b43e1e">140 км/ч</text>
 <path d="M109 57h7"/>
 <circle cx="122" cy="69" r="9"/><circle cx="157" cy="69" r="9"/>
 <path d="M122 69l10-13 7 13h-17l10-13h20l-13 13M157 69l-7-17h6M132 56l-2-3h-4M129 53l10-10 10 9h5M131 53l11 5-3 11h4M132 54l-3 8 6 10"/>
 <circle cx="145" cy="42" r="3.4" fill="currentColor"/>
-</g></g></svg>
+</g></g>
+<g transform="translate(115 107) rotate(-4)" fill="none" stroke="#ff9985" stroke-linecap="round" stroke-width="1.6">
+<text style="font:italic 23px Georgia,serif;fill:#ff9985" x="0" y="0">не надо так</text>
+<path d="M1 5Q54 1 116 5M125 -5q30 0 42 -13l-9 2m9 -2 -2 7"/>
+</g></svg>
 <section><textarea autocomplete="off" rows="9" aria-label="Место для стихотворения" placeholder="Здесь будет Ваш стих" spellcheck="false"></textarea></section>
 <nav aria-label="Написать преподавателю">
 <p>Написать в Telegram · @Jedimath7</p>
@@ -97,9 +105,8 @@ h1{margin:30px 0 0}
 </main>
 <script>
 const race=document.querySelector('.race');
-function ride(){race.classList.remove('run');void race.getBoundingClientRect();race.classList.add('run')}
-race.addEventListener('click',ride);
-ride();
+race.addEventListener('click',()=>race.setAttribute('aria-pressed',race.getAttribute('aria-pressed')!=='true'));
+race.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();race.dispatchEvent(new Event('click'))}});
 const poem=document.querySelector('textarea');
 function fit(){poem.style.height='auto';poem.style.height=poem.scrollHeight+'px'}
 poem.addEventListener('input',fit);
