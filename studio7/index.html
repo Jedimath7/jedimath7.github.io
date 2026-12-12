@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Математическая студия · Михаил Бахадов</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172746;--blue:#214cb4;--paper:#fffaf0;--step:1.42em}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,sans-serif}
+main{width:min(90%,460px);margin:auto;padding:clamp(18px,4svh,42px) 0}
+header{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:-.03em}
+img{width:54px;height:54px;object-fit:cover;object-position:50% 25%;border-radius:50%}
+h1{font:normal min(10.55vw,54px)/1.02 Georgia,serif;letter-spacing:-.052em;margin:clamp(16px,3.5svh,36px) 0}
+em{color:var(--blue);font-size:1.19em;display:block}
+section{font:clamp(17px,4.85vw,22px)/var(--step) Georgia,serif;position:relative}
+textarea{display:block;font:inherit;color:inherit;width:100%;border:0;resize:none;overflow:hidden;padding:0;background:transparent;min-height:calc(9 * var(--step));border-radius:0}
+textarea:placeholder-shown{background:repeating-linear-gradient(transparent 0 calc(var(--step) - 1px),#cdd6df calc(var(--step) - 1px) var(--step))}
+textarea::placeholder{color:#58647a;font-style:italic;opacity:1}
+textarea:focus{outline:1px dashed #849bc5;outline-offset:5px}
+nav{margin-top:clamp(22px,4.5svh,42px);display:grid;gap:10px}
+p{font-size:14px;margin:0 0 3px;color:#43506a}
+a{display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:white;border-radius:12px;text-decoration:none;font-size:clamp(15px,4.1vw,18px);font-weight:bold;letter-spacing:-.02em;padding:0 17px;min-height:54px}
+a:hover{background:#153788}
+a:focus-visible{outline:3px solid #d55b26;outline-offset:3px}
+a svg{width:21px;fill:currentColor}
+@media(max-height:700px) and (max-width:759px){
+main{padding:12px 0}h1{margin:12px 0;font-size:min(10.5vw,42px)}section{font-size:17px;--step:1.32em}nav{margin-top:17px;gap:8px}a{min-height:48px}img{width:44px;height:44px}}
+@media(min-width:760px){
+body{min-height:100svh;display:grid;align-items:center}
+main{width:min(90%,1050px);display:grid;grid-template-columns:1.18fr 1fr;column-gap:6%;align-items:start}
+header{grid-column:1;grid-row:1;font-size:20px;gap:16px}
+img{width:78px;height:78px}
+main{position:relative;padding:0 0 10px}
+h1{grid-column:1;grid-row:2;font-size:min(5.45vw,65px);margin:30px 0 0}
+section{grid-column:2;grid-row:1/3;font-size:clamp(18px,2vw,24px)}
+nav{grid-column:2;grid-row:3;margin-top:28px}
+main{grid-template-rows:78px auto}
+
+}
+
+body{background-image:linear-gradient(90deg,#315a9510 1px,transparent 1px),linear-gradient(#315a9510 1px,transparent 1px);background-size:24px 24px}
+img{border-radius:2px;border:3px solid white;box-shadow:0 1px 5px #17274638;transform:rotate(-6deg)}
+header{gap:15px}
+h1{margin:18px 0 6px}
+em{margin-left:19%;width:fit-content;transform:rotate(-5deg);position:relative}
+em:after{content:"";position:absolute;left:-5%;width:114%;height:12%;bottom:-11%;border-top:2px solid #be4324;border-radius:50%;transform:rotate(2deg)}
+.race{width:100%;display:block;margin:8px 0 17px;overflow:visible;cursor:pointer;transform:rotate(-1deg)}
+.race text{font:italic 15px Georgia,serif;stroke:none;fill:currentColor}
+.cyclist text{fill:#ad391c}
+.train{transform:translateX(166px)}
+.cyclist{transform:translateX(190px)}
+@keyframes train{from{transform:translateX(13px)}}
+@keyframes cyclist{from{transform:translateX(-48px)}}
+@media(prefers-reduced-motion:no-preference){
+.run .train{animation:train 3.5s linear}
+.run .cyclist{animation:cyclist 3.5s linear}
+}
+a{border-radius:4px}
+nav{margin-top:22px}
+@media(max-width:759px) and (max-height:780px){
+main{padding:10px 0}h1{margin:9px 0 0;font-size:min(10vw,39px)}
+.race{height:clamp(54px,10svh,73px);margin:4px 0 9px}
+nav{margin-top:12px;gap:7px}section{font-size:17px;--step:1.27em}
+}
+@media(min-width:760px){
+h1{margin:30px 0 0}
+.race{grid-column:1;grid-row:3;align-self:center;margin:0}
+}
+</style>
+<main>
+<header><img src="../mikhail.jpg" alt="">Михаил Бахадов
+</header>
+<h1>Математическая <em>студия</em></h1>
+<svg class="race" viewBox="0 0 360 83" role="img" aria-label="Поезд идёт со скоростью 90 км/ч. Его обгоняет велосипедист на скорости 140 км/ч.">
+<path d="M0 35H360M0 79H360" stroke="#9aa7b8" stroke-dasharray="6 3"/>
+<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<g class="train">
+<text x="0" y="26">90 км/ч</text>
+<path d="M62 28V9h65q11 0 25 16 3 4-3 4H62ZM106 9v19M62 24h88M126 13h9l7 6h-16Z"/>
+<path stroke-width="4" stroke-dasharray="4 6" d="M68 16h34m10 0h8"/>
+<g fill="currentColor"><circle cx="72" cy="31" r="2"/><circle cx="97" cy="31" r="2"/><circle cx="115" cy="31" r="2"/><circle cx="138" cy="31" r="2"/></g>
+</g>
+<g class="cyclist" color="#214cb4">
+<text x="49" y="70" fill="#b43e1e">140 км/ч</text>
+<path d="M109 57h7"/>
+<circle cx="122" cy="69" r="9"/><circle cx="157" cy="69" r="9"/>
+<path d="M122 69l10-13 7 13h-17l10-13h20l-13 13M157 69l-7-17h6M132 56l-2-3h-4M129 53l10-10 10 9h5M131 53l11 5-3 11h4M132 54l-3 8 6 10"/>
+<circle cx="145" cy="42" r="3.4" fill="currentColor"/>
+</g></g></svg>
+<section><textarea autocomplete="off" rows="9" aria-label="Место для стихотворения" placeholder="Здесь будет Ваш стих" spellcheck="false"></textarea></section>
+<nav aria-label="Написать преподавателю">
+<p>Написать в Telegram · @Jedimath7</p>
+<a href="https://t.me/m/nDprp8HiZGRi" target="_blank" rel="noopener">9 класс · ОГЭ<svg viewBox="0 0 24 24" aria-hidden="true"><path id="plane" d="M2 10 21 2q2-.7 1.6 1.5l-3.3 17q-.4 2-2.3.8l-7-5.2q-.9-.7.1-1.7l8-8-10.4 7q-.9.6-2 .2L2 12.3q-3-1 0-2.3"/></svg></a>
+<a href="https://t.me/m/uuk_SQwwMGVi" target="_blank" rel="noopener">11 класс · профильный ЕГЭ<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg></a>
+</nav>
+</main>
+<script>
+const race=document.querySelector('.race');
+function ride(){race.classList.remove('run');void race.getBoundingClientRect();race.classList.add('run')}
+race.addEventListener('click',ride);
+ride();
+const poem=document.querySelector('textarea');
+function fit(){poem.style.height='auto';poem.style.height=poem.scrollHeight+'px'}
+poem.addEventListener('input',fit);
+window.addEventListener('resize',fit);
+fit();
+</script>
+</html>
