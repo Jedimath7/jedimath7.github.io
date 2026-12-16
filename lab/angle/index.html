@@ -19,12 +19,25 @@ small{color:#ffdc64;font-size:1em}#feedback{min-height:3em;color:#d0dede;margin:
 @media(max-width:600px) and (orientation:portrait){section{display:block}svg{height:36vh}header{padding-bottom:.4em}button{padding:.45em .6em}#feedback{min-height:2.9em}h1{margin:.2em 0}main{padding:10px}nav{gap:4px}}
 @media(max-height:460px) and (orientation:landscape){body{font-size:12px}button{padding:.4em .6em}h1{font-size:18px;margin:.25em 0}#choices button{font-size:20px;min-height:1.8em;padding:.2em}header{padding-bottom:.4em}footer button{padding:.4em}}
 </style>
+<style>
+dialog{width:min(94%,420px);border:1px solid #536e79;padding:1.4em;background:#142833;color:#f4f4ed;border-radius:20px}
+dialog::backdrop{background:#09151ee8}dialog h2{margin:0 0 .45em;color:#ffda5b}
+input{display:block;width:100%;margin:.45em 0 .6em;border:1px solid #567586;background:#0d202c;color:white;border-radius:10px;font:1.5em system-ui;padding:.3em .6em;letter-spacing:.25em}
+dialog button{width:100%;margin:.25em 0}#notice{color:#ffdc64;margin:.4em 0}
+#bar{display:flex;align-items:center;gap:12px;color:#96ebce;font-size:.92em;justify-content:center}
+#change{padding:.32em .8em}
+@media(min-width:601px){svg{max-height:68vh}}
+</style>
+<dialog id="gate" aria-labelledby="gateTitle"><h2 id="gateTitle">Жёлтая точка</h2>
+<form id="connect"><label>Код от преподавателя<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}|[0-9]{6}" maxlength="6" required autocomplete="off"></label>
+<div id="notice" role="status"></div><button class="active" id="submit">Войти с записью в журнал</button></form>
+<button id="guest">Решать без записи</button></dialog>
 <main>
 <header><nav><button data-m="0">Угол</button><button data-m="1">Точка</button><button data-m="2">Координаты</button><button data-m="3">ЕГЭ</button></nav><span id="score"></span></header>
 <section><svg viewBox="-169 -169 338 338" aria-label="Единичная окружность" role="img"></svg>
 <div><small id="count"></small><h1></h1><div id="choices"></div>
 <div id="feedback" aria-live="polite"></div><footer><button id="hint">Подсказка</button><button id="next">Дальше →</button><button id="reset">Заново</button></footer></div></section>
-</main>
+<div id="bar"><span id="sync" role="status"></span><button id="change">Ввести код</button></div></main>
 <script>
 const $=s=>document.querySelector(s), A=[-150,-135,-120,-90,-60,-45,-30,0,30,45,60,90,120,135,150,180];
 const shuffle=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
@@ -75,6 +88,7 @@ function question(){
 function score(){$('#score').textContent='С первой попытки  '+points+' / '+(i+(solved?1:0))}
 function choose(j){
  if(solved)return;
+ record(j);
  let buttons=$('#choices').children;
  if(j!==target){miss=true;buttons[j].className='no';buttons[j].disabled=true;$('#feedback').textContent='Попробуй ещё. '+help;return}
  if(!miss)points++;else missed.push(angle);solved=true;buttons[j].className='yes';for(let b of buttons)b.disabled=true;
@@ -83,7 +97,7 @@ function choose(j){
 $('#hint').onclick=()=>{$('#feedback').textContent=help};
 $('#next').onclick=()=>{
  if(finished){start(mode,missed.length?shuffle(missed):null);return}
- if(!solved)missed.push(angle);
+ if(!solved){record(null);missed.push(angle)}
  if(++i<deck.length){question();return}
  finished=true;solved=false;score();$('#count').textContent='Итог';$('h1').textContent=points+' из '+deck.length+' с первой попытки';
  $('#choices').replaceChildren();$('#feedback').textContent=missed.length?'Повторим углы с ошибками и пропусками?':'Все ответы верны. Попробуй другой режим.';$('#next').textContent=missed.length?'Повторить':'Ещё круг';$('#hint').disabled=true
@@ -91,4 +105,60 @@ $('#next').onclick=()=>{
 $('#reset').onclick=()=>start(mode);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>start(+b.dataset.m));
 start(({point:1,xy:2,exam:3})[location.hash.slice(1)]||0)
+const endpoint='https://follows-traveller-kit-cartoons.trycloudflare.com/angle/save/';
+const gate=$('#gate'),pin=$('#pin'),sync=$('#sync'),pending=[];
+let ticket='',sending=false;
+async function request(data){
+ const r=await fetch(endpoint,{method:'POST',credentials:'omit',cache:'no-store',
+   body:JSON.stringify(data),signal:AbortSignal.timeout(10000),keepalive:true});
+ if(!r.ok)throw Object.assign(new Error(),{status:r.status});
+ return r.json()
+}
+function enter(token){
+ ticket=token;
+ sync.textContent=token?'Журнал подключён':'Гость · без записи';
+ $('#change').textContent=token?'Выйти':'Ввести код';
+ pin.value='';gate.close();start(mode)
+}
+$('#connect').onsubmit=async e=>{
+ e.preventDefault();
+ $('#submit').disabled=$('#guest').disabled=true;$('#notice').textContent='Подключение…';
+ try{
+  const result=await request({code:pin.value});
+  if(!result.token)throw Error();
+  enter(result.token)
+ }catch(err){
+  $('#notice').textContent=err.status===403?'Проверьте код.':err.status===429?'Слишком много попыток. Подождите минуту.':'Журнал недоступен. Повторите вход или решайте без записи.'
+ }finally{$('#submit').disabled=$('#guest').disabled=false}
+};
+gate.oncancel=e=>e.preventDefault();
+$('#guest').onclick=()=>enter('');
+$('#change').onclick=()=>{
+ if(pending.length){flush();return}
+ ticket='';$('#notice').textContent='';gate.showModal()
+};
+async function flush(){
+ if(sending||!pending.length)return;
+ sending=true;sync.textContent='Сохранение…';
+ try{
+  while(pending.length){
+   const result=await request(pending[0]);
+   if(!result.saved)throw Error();
+   pending.shift()
+  }
+  sync.textContent='Сохранено в журнале';$('#change').textContent='Выйти'
+ }catch(err){
+  sync.textContent='Не сохранено: '+pending.length+'. Не закрывайте окно.';
+  $('#change').textContent='Повторить';
+  setTimeout(flush,err.status===429?30000:5000)
+ }finally{sending=false}
+}
+function record(j){
+ if(!ticket)return;
+ const value=j===null?null:mode===3?Number(answers[j].replace('−','-')):options[j];
+ pending.push({token:ticket,event:crypto.randomUUID(),mode,angle,part:i%4,value});
+ flush()
+}
+window.addEventListener('beforeunload',e=>{if(pending.length){e.preventDefault();e.returnValue=true}});
+gate.showModal();
 </script></html>
