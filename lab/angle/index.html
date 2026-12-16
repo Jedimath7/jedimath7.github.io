@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Жёлтая точка · Тригонометрия</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c26;color:#f4f4ed;font:clamp(14px,2.1vmin,22px)/1.4 system-ui,sans-serif}
+main{width:min(97%,1240px);margin:auto;padding:2vmin}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #354650;padding-bottom:1em}
+button{color:inherit;background:#203440;border:1px solid #41545f;border-radius:.65em;font:inherit;cursor:pointer;padding:.6em .9em;touch-action:manipulation}
+button:hover:not(:disabled),button:focus-visible{border-color:#ffda5b;outline:1px solid #ffda5b}
+button:disabled{cursor:default}
+.active,.yes,#next{background:#96ebce;color:#0b3027;border-color:transparent}.no{background:#6e3440;border-color:#ffc5ac}
+#score{font-variant-numeric:tabular-nums;color:#96ebce}section{display:grid;grid-template-columns:52% 46%;gap:2%;align-items:center}
+svg{width:100%;max-height:76vh;display:block}h1{font-size:clamp(22px,3.8vmin,42px);line-height:1.15;letter-spacing:-.02em;margin:.55em 0}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:.45em;margin:.7em 0}
+#choices button{font:clamp(23px,4.4vmin,48px) Georgia,serif;padding:.4em;min-height:2.25em}
+small{color:#ffdc64;font-size:1em}#feedback{min-height:3em;color:#d0dede;margin:.6em 0}
+#next:disabled{opacity:.35}#reset{background:transparent}#hint{color:#ffda5b}footer button{padding:.52em .8em}
+@media(max-width:600px) and (orientation:portrait){section{display:block}svg{height:36vh}header{padding-bottom:.4em}button{padding:.45em .6em}#feedback{min-height:2.9em}h1{margin:.2em 0}main{padding:10px}nav{gap:4px}}
+@media(max-height:460px) and (orientation:landscape){body{font-size:12px}button{padding:.4em .6em}h1{font-size:18px;margin:.25em 0}#choices button{font-size:20px;min-height:1.8em;padding:.2em}header{padding-bottom:.4em}footer button{padding:.4em}}
+</style>
+<main>
+<header><nav><button data-m="0">Угол</button><button data-m="1">Точка</button><button data-m="2">Координаты</button><button data-m="3">ЕГЭ</button></nav><span id="score"></span></header>
+<section><svg viewBox="-169 -169 338 338" aria-label="Единичная окружность" role="img"></svg>
+<div><small id="count"></small><h1></h1><div id="choices"></div>
+<div id="feedback" aria-live="polite"></div><footer><button id="hint">Подсказка</button><button id="next">Дальше →</button><button id="reset">Заново</button></footer></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), A=[-150,-135,-120,-90,-60,-45,-30,0,30,45,60,90,120,135,150,180];
+const shuffle=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function rad(a){if(!a)return '0';let d=Math.abs(a),g=[180,90,60,45,30].find(t=>d%t===0);return (a<0?'−':'')+(d===g?'':d/g)+'π'+(g===180?'':'/'+(180/g))}
+const deg=a=>String(a).replace('-','−')+'°', xy=a=>[Math.cos(a*Math.PI/180),-Math.sin(a*Math.PI/180)];
+function exact(n){return (n<-.001?'−':'')+['0','1/2','√2/2','√3/2','1'][Math.round(4*n*n)]}
+function position(a){let [x,y]=xy(a);return '('+exact(x)+'; '+exact(-y)+')'}
+let mode,deck,i,points,miss,answers,target,finished,solved,angle,help,explanation,options,missed;
+function diagram(reveal=false){
+ let svg='<circle r="126" fill="#152735" stroke="#90a5b1" stroke-width="1.6"/>';
+ for(let a of A){let [x,y]=xy(a);svg+='<path stroke="#496170" stroke-dasharray="2 5" d="M0 0 L'+x*126+' '+y*126+'"/><circle fill="#9eb1b9" r="2.6" cx="'+126*x+'" cy="'+126*y+'"/>'}
+ svg+='<path stroke="#a2b9c5" d="M-148 0H151l-6 -4m6 4l-6 4M0 148V-151l-4 6m4 -6l4 6" fill="none"/><g fill="#bfd2dc" font-family="Georgia" font-style="italic" font-size="14"><text x="153" y="13">x</text><text x="8" y="-150">y</text><text x="-14" y="16">O</text></g>';
+ let [x,y]=xy(angle);
+ if(reveal||mode!==1){
+ if(reveal)svg+='<path stroke="#87ebcf" stroke-dasharray="4 3" fill="none" d="M'+x*126+' 0V'+y*126+'H0"/><path stroke="#ffda54" stroke-width="2" fill="none" d="M41 0 A41 41 0 0 '+(angle<0?1:0)+' '+x*41+' '+y*41+'"/>';
+ svg+='<path stroke="#ffdb59" stroke-width="2.4" d="M0 0 L'+x*126+' '+y*126+'"/><g transform="translate('+x*126+' '+y*126+')"><circle r="14" fill="#ffda4a" opacity=".17"/><circle r="7" stroke="#111a24" stroke-width="1.4" fill="#ffda4a"/></g>'}
+ if(mode===1)options.forEach((v,j)=>{let [u,w]=xy(v);svg+='<circle r="5" cx="'+u*126+'" cy="'+w*126+'" fill="'+(reveal&&v===angle?'#ffda4a':'#90e4d7')+'"/><text text-anchor="middle" x="'+u*143+'" y="'+(w*143+5)+'" font-size="15" font-weight="bold" fill="#fff">'+'АБВГ'[j]+'</text>'});
+ $('svg').innerHTML=svg
+}
+function start(m,list){
+ mode=m;deck=list||shuffle(A).map(a=>a===180&&Math.random()<.5?-180:a);
+ if(!list&&Math.abs(deck[0])%90===0){let j=deck.findIndex(a=>a%90);[deck[0],deck[j]]=[deck[j],deck[0]]}
+ i=points=0;missed=[];finished=false;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',+b.dataset.m===m));question()
+}
+function question(){
+ angle=deck[i];solved=miss=false;
+ let rest=shuffle(A.filter(a=>Math.abs(a-angle)%360!==0));
+ let nearby=shuffle(rest.filter(a=>a===-angle||Math.abs(a-angle)<=30||Math.abs(a-angle)===180));
+ options=shuffle([angle,...[...new Set([...nearby,...rest])].slice(0,3)]);
+ target=options.indexOf(angle);let title;
+ help=angle%90===0?'На осях шаг равен π/2.':'До ближайшей горизонтальной полуоси '+deg(Math.min(Math.abs(angle),180-Math.abs(angle)))+'.';
+ explanation=rad(angle)+' = '+deg(angle)+(Math.abs(angle)===180?'. Оба знака π дают одну точку.':'.');
+ if(mode===0){title='Какой угол задаёт жёлтая точка?';answers=options.map(rad)}
+ if(mode===1){title='Где угол '+rad(angle)+'?';answers=[...'АБВГ'];help+=' Начни справа.'}
+ if(mode===2){title='Какие координаты у точки?';answers=options.map(position);help='Сначала cos α по оси x, затем sin α по оси y.';explanation+=' P = '+position(angle)}
+ if(mode===3){
+ let [x,y]=xy(angle),trig=i%2?'cos':'sin',v=i%2?x:-y,k=[2,4,6,8][i%4];
+ let s=Math.round(v*v*4),root=s===2?'√2':s===3?'√3':'',value=Math.round(k*v*Math.sqrt(root? s:1));
+ title='Вычисли '+k+root+' '+trig+'('+rad(angle)+')';
+ answers=shuffle([value,...shuffle([...new Set([-value,0,k,-k,k/2,-k/2,2*k,-2*k])].filter(t=>t!==value)).slice(0,3)]).map(t=>String(t).replace('-','−'));target=answers.indexOf(String(value).replace('-','−'));
+ help=(i%2?'Косинус — координата x.':'Синус — координата y.')+' Сначала определи знак.';explanation+=' '+trig+' α = '+exact(v)+'. Ответ '+answers[target]+'.'
+ }
+ $('h1').textContent=title;$('#count').textContent='Задание '+(i+1)+' из '+deck.length;$('#choices').replaceChildren();diagram();
+ answers.forEach((a,j)=>{let b=document.createElement('button');b.textContent=a;if(mode===2)b.style.fontSize='clamp(15px,2.55vmin,29px)';b.onclick=()=>choose(j);$('#choices').append(b)});
+ $('#feedback').textContent=mode===0?'Отсчёт от +x. Против часовой стрелки — плюс, по часовой — минус.':'Выбери один из четырёх ответов.';
+ $('#next').disabled=false;$('#next').textContent='Пропустить';$('#hint').disabled=false;score()
+}
+function score(){$('#score').textContent='С первой попытки  '+points+' / '+(i+(solved?1:0))}
+function choose(j){
+ if(solved)return;
+ let buttons=$('#choices').children;
+ if(j!==target){miss=true;buttons[j].className='no';buttons[j].disabled=true;$('#feedback').textContent='Попробуй ещё. '+help;return}
+ if(!miss)points++;else missed.push(angle);solved=true;buttons[j].className='yes';for(let b of buttons)b.disabled=true;
+ diagram(true);score();$('#feedback').textContent='Верно! '+explanation;$('#hint').disabled=true;$('#next').textContent=i+1===deck.length?'Итог':'Дальше →'
+}
+$('#hint').onclick=()=>{$('#feedback').textContent=help};
+$('#next').onclick=()=>{
+ if(finished){start(mode,missed.length?shuffle(missed):null);return}
+ if(!solved)missed.push(angle);
+ if(++i<deck.length){question();return}
+ finished=true;solved=false;score();$('#count').textContent='Итог';$('h1').textContent=points+' из '+deck.length+' с первой попытки';
+ $('#choices').replaceChildren();$('#feedback').textContent=missed.length?'Повторим углы с ошибками и пропусками?':'Все ответы верны. Попробуй другой режим.';$('#next').textContent=missed.length?'Повторить':'Ещё круг';$('#hint').disabled=true
+};
+$('#reset').onclick=()=>start(mode);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>start(+b.dataset.m));
+start(({point:1,xy:2,exam:3})[location.hash.slice(1)]||0)
+</script></html>
